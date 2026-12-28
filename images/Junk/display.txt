@@ -1,0 +1,9 @@
+# How single pictures are shown. Written by edit mode; can also be edited by hand
+# (then run: python3 tools/sheet_to_json.py). The number is a percentage of the width:
+#   cover.jpg = 8 white    adds a white edge (or black)
+#   cover.jpg = 8 x 2 white   8 left and right, 2 top and bottom
+#   cover.jpg = -5         trims all four sides
+#   cover.jpg = not featured           stays off the homepage
+#   cover.jpg = 8 white, not featured  both
+
+CompendFlipper.mp4 = -1 x -20

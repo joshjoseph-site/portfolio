@@ -1,0 +1,17 @@
+# How single pictures are shown. Written by edit mode; can also be edited by hand
+# (then run: python3 tools/sheet_to_json.py). The number is a percentage of the width:
+#   cover.jpg = 8 white    adds a white edge (or black)
+#   cover.jpg = 8 x 2 white   8 left and right, 2 top and bottom
+#   cover.jpg = -5         trims all four sides
+#   cover.jpg = not featured           stays off the homepage
+#   cover.jpg = 8 white, not featured  both
+
+Screenshot-2025-12-19-at-12.28.09PM.webp = 4.5 white, not featured
+Screenshot-2025-12-19-at-12.28.17PM.webp = 4.5 white, not featured
+Screenshot-2025-12-19-at-12.28.41PM.webp = 3.5 white, not featured
+Screenshot-2025-12-19-at-12.28.53PM.webp = 7.5 x 3 white
+Screenshot-2025-12-19-at-12.29.32PM.webp = 6 white, not featured
+Screenshot-2025-12-19-at-12.29.53PM.webp = 1.5 white, not featured
+Screenshot-2025-12-19-at-12.30.01PM.webp = 1 white, not featured
+Screenshot-2025-12-19-at-12.30.10PM.webp = 2 white, not featured
+Screenshot-2025-12-19-at-12.30.17PM.webp = 2.5 white, not featured

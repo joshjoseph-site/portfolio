@@ -1,0 +1,85 @@
+<!-- Settings panel, only added to the page by tools/edit.py -->
+  <div class="settings" id="settings" role="dialog" aria-label="Settings" hidden>
+    <div class="settings__row">
+      <span class="settings__label">Typeface</span>
+      <ul class="settings__fonts" id="fontList"></ul>
+      <label class="settings__upload">
+        <input type="file" id="fontUpload" accept=".ttf,.otf,.woff,.woff2" multiple>
+        + Upload font
+      </label>
+    </div>
+    <div class="settings__row">
+      <span class="settings__label">Index motion</span>
+      <div class="settings__toggle" role="radiogroup" aria-label="Index motion">
+        <button type="button" role="radio" data-motion="animate">Animate</button>
+        <button type="button" role="radio" data-motion="snap">Snap</button>
+      </div>
+    </div>
+    <div class="settings__row">
+      <span class="settings__label">Index layout</span>
+      <div class="settings__toggle" role="radiogroup" aria-label="Index layout">
+        <button type="button" role="radio" data-layout="single">One bracket</button>
+        <button type="button" role="radio" data-layout="split">By category</button>
+      </div>
+    </div>
+    <div class="settings__row">
+      <span class="settings__label">Other categories (By category)</span>
+      <div class="settings__toggle" role="radiogroup" aria-label="Other categories">
+        <button type="button" role="radio" data-compact="off">Show</button>
+        <button type="button" role="radio" data-compact="on">Hide</button>
+      </div>
+    </div>
+    <div class="settings__row">
+      <span class="settings__label">Picture labels</span>
+      <div class="settings__toggle" role="radiogroup" aria-label="Picture labels">
+        <button type="button" role="radio" data-scale="number">Number</button>
+        <button type="button" role="radio" data-scale="checker">Checker</button>
+        <button type="button" role="radio" data-scale="off">Off</button>
+      </div>
+    </div>
+    <div class="settings__row">
+      <span class="settings__label">Image background</span>
+      <div class="settings__colors">
+        <button type="button" class="settings__swatch" data-bg="#000000" aria-label="Black" style="background:#000"></button>
+        <button type="button" class="settings__swatch" data-bg="#ffffff" aria-label="White" style="background:#fff"></button>
+        <label class="settings__picker">
+          <input type="color" id="bgColor" value="#000000">
+          Pick a colour
+        </label>
+      </div>
+    </div>
+    <div class="settings__row settings__row--desktop">
+      <label class="settings__label" for="padRange">Padding <output id="padRangeValue"></output></label>
+      <input class="settings__range" type="range" id="padRange" min="0" max="150" step="5">
+    </div>
+    <div class="settings__row">
+      <label class="settings__label" for="leadRange">Line spacing <output id="leadRangeValue"></output></label>
+      <input class="settings__range" type="range" id="leadRange" min="90" max="150" step="1">
+    </div>
+    <div class="settings__row settings__row--desktop">
+      <span class="settings__label">Homepage transition</span>
+      <div class="settings__toggle" role="radiogroup" aria-label="Homepage transition">
+        <button type="button" role="radio" data-homemove="off">Scale images</button>
+        <button type="button" role="radio" data-homemove="on">Move only</button>
+      </div>
+    </div>
+    <div class="settings__row">
+      <span class="settings__label">Image loading</span>
+      <div class="settings__toggle" role="radiogroup" aria-label="Image loading">
+        <button type="button" role="radio" data-fade="off">Appear</button>
+        <button type="button" role="radio" data-fade="on">Fade in</button>
+      </div>
+    </div>
+    <div class="settings__row">
+      <span class="settings__label">Load images</span>
+      <div class="settings__toggle" role="radiogroup" aria-label="Load images">
+        <button type="button" role="radio" data-ahead="on">Further ahead</button>
+        <button type="button" role="radio" data-ahead="off">Only nearby</button>
+      </div>
+    </div>
+    <div class="settings__row settings__save">
+      <button type="button" id="settingsSave">Save for all visitors</button>
+      <span id="settingsState" role="status"></span>
+    </div>
+    <button class="settings__close" type="button" id="settingsClose" aria-label="Close settings">Close</button>
+  </div>

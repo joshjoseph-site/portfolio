@@ -1,0 +1,2189 @@
+{
+  "site": {
+    "name": "Josh Joseph",
+    "homeTitle": "Josh Joseph — Graphic Designer",
+    "job": "Graphic designer"
+  },
+  "projects": [
+    {
+      "title": "Active Partition",
+      "category": "Books",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Book, device",
+        "Laser printed, glue bound, SATA drive",
+        "4 × 5.9 in"
+      ],
+      "description": [
+        "A hard drive is a case study in representation, a literal black box. The things it stores have no physical size, but the box does. Its materiality is evident: it is dense and cryptic, built not to be seen.",
+        "There’s also something sacred about a hard drive — an object that conceals and magically shrinks what it holds. It allows information to spring forth, or it can hold its secrets dormant for decades.",
+        "Atop a bedroom desk in a Massachusetts estate sale, the predecessor of this book sat. Once I bought the drive and plugged it in, I was met with a barrage of unorganized personal detritus, a collection of over 3,000 images at once intimate, bizarre, unexpectedly beautiful. I read through a slew of Word documents that ranged from the mundane to the wrenchingly confessional.",
+        "In Active Partition, I reinhabit the space of the hard drive as a book that allows you to see its contents. It responds to the latency of digital information in the physical world, allowing the reader to pick up and rifle through a collection of files.",
+        "In picking through these unfamiliar pieces, the book draws a loose, tonal narrative. Sets of images rhyme, and subjects enter and exit, punctuated by letters derived from Word documents. Each file is accompanied by metadata, a trace of its origin and the representational metrics that define these files to the systems that held them.",
+        "Turning a hard drive into a book throws the two methods of storage and retrieval into contrast. Both compress and enclose their contents in their own ways. Thumbing through the exposed edge of the book, it acts a bit like a file explorer. The conceptual loop of the book is completed by the board on the back cover, which makes it a functional hard drive. Thus the book becomes a key to the file system and frees its material to be reconstructed.",
+        "Through the book, I sought to unpack the mechanics of representational technologies and experiment with the recycling of existing material. It offers a forensic glimpse into a person’s life and character, and grants dormant digital material an afterlife."
+      ],
+      "advisors": "Anther Kiley and Ramon Tejada",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Active Partition/01 PagesAnim/01 ActivePartitionCover.webp",
+              "type": "image",
+              "w": 2818,
+              "h": 3766
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/02 ActivePartitionBackCover.webp",
+              "type": "image",
+              "w": 2807,
+              "h": 3752
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/03 ActivePartition 3_1.webp",
+              "type": "image",
+              "w": 5222,
+              "h": 3731
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/04 ActivePartition 4_1.webp",
+              "type": "image",
+              "w": 5215,
+              "h": 3726
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/05 ActivePartition 5.webp",
+              "type": "image",
+              "w": 5165,
+              "h": 3690
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/06 ActivePartition 7.webp",
+              "type": "image",
+              "w": 5147,
+              "h": 3676
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/07 ActivePartition 8.webp",
+              "type": "image",
+              "w": 5147,
+              "h": 3676
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/08 ActivePartition 9.webp",
+              "type": "image",
+              "w": 5147,
+              "h": 3786
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/09 ActivePartition 10.webp",
+              "type": "image",
+              "w": 5134,
+              "h": 3668
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/10 ActivePartition 11_1.webp",
+              "type": "image",
+              "w": 5126,
+              "h": 3662
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/11 ActivePartition 14.webp",
+              "type": "image",
+              "w": 5201,
+              "h": 3716
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/12 ActivePartition 12.webp",
+              "type": "image",
+              "w": 5201,
+              "h": 3716
+            },
+            {
+              "src": "images/Active Partition/01 PagesAnim/13 ActivePartition 13.webp",
+              "type": "image",
+              "w": 5160,
+              "h": 3686
+            }
+          ]
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Active Partition/02 carousel/01 ActivePartitionDigital1.webp",
+              "type": "image",
+              "w": 3164,
+              "h": 2060
+            },
+            {
+              "src": "images/Active Partition/02 carousel/02 ActivePartitionDigital2.webp",
+              "type": "image",
+              "w": 3024,
+              "h": 2130
+            }
+          ]
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202612,
+      "number": "01",
+      "slug": "active-partition",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Trails of Being",
+      "category": "Books",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Book",
+        "Offset printed, glue bound",
+        "7.75 × 9 in"
+      ],
+      "description": [
+        "Book design for RISD Sculpture MFA graduate Stephanie Van Riet. Her dimensional work traces the natural paths of snail trails and constellations, reflected in the wandering type throughout. The book also includes tipped in transparencies of Van Riet's sketches between each chapter."
+      ],
+      "advisors": "",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Trails of Being/Screenshot 2026-12-19 at 9.30.38 PM.webp",
+          "type": "image",
+          "w": 2028,
+          "h": 1120
+        },
+        {
+          "src": "images/Trails of Being/Screenshot 2026-12-19 at 9.30.45 PM.webp",
+          "type": "image",
+          "w": 1986,
+          "h": 1170
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202611,
+      "number": "02",
+      "slug": "trails-of-being",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Junk",
+      "category": "Books",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Book"
+      ],
+      "description": [
+        "In preparation for my thesis year at RISD, I wrote and designed this compendium, a collection of my design work and its thematic focal points.",
+        "I write about my relationships to objects as functional pieces and symbols, the idea of accumulation as a kind of spatially embedded time travel, and my design practice as an archaeology of the strata of an accumulated world. The narrative weaves objects together, stopping at points to show my work.",
+        "Text and object images are risograph printed in black and fluorescent pink, accompanied by photo documentation in CMYK laser prints. The booklet is folded twice, so each spread becomes a four-panel composition, readable both folded and unfolded. I use the double fold to store extra information in its inner pages, and as a Mad Fold-In-style trick for expanding or collaging. It is held closed with a rubber band, typeset and printed with a laser-engraved stamp."
+      ],
+      "advisors": "Paul Soulellis",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Junk/01 CompendiumScanned.webp",
+          "type": "image",
+          "w": 4014,
+          "h": 2768
+        },
+        {
+          "src": "images/Junk/02 CompendiumScanned copy.webp",
+          "type": "image",
+          "w": 4809,
+          "h": 2763
+        },
+        {
+          "src": "images/Junk/03 CompendFlipper.mp4",
+          "type": "video",
+          "w": 1920,
+          "h": 1920,
+          "padX": -1,
+          "padY": -20
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Junk/04 carousel/01 Screenshot 2026-07-06 at 4.43.20 PM.webp",
+              "type": "image",
+              "w": 2978,
+              "h": 2302
+            },
+            {
+              "src": "images/Junk/04 carousel/02 Screenshot 2026-07-06 at 4.39.58 PM.webp",
+              "type": "image",
+              "w": 1880,
+              "h": 2146
+            },
+            {
+              "src": "images/Junk/04 carousel/03 Screenshot 2026-07-06 at 4.47.09 PM.webp",
+              "type": "image",
+              "w": 1920,
+              "h": 1630
+            },
+            {
+              "src": "images/Junk/04 carousel/04 Screenshot 2026-07-06 at 4.40.24 PM.webp",
+              "type": "image",
+              "w": 2062,
+              "h": 2016
+            },
+            {
+              "src": "images/Junk/04 carousel/05 Screenshot 2026-07-06 at 4.45.10 PM.webp",
+              "type": "image",
+              "w": 2574,
+              "h": 2464
+            }
+          ]
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202605,
+      "number": "03",
+      "slug": "junk",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Where Your Eyes Don't Go",
+      "category": "Books",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Book, website",
+        "Laser printed, glue bound, NFC tags, laser etched bookboard cover",
+        "7 × 9.5 in"
+      ],
+      "description": [
+        "I began a photogrammetry practice across a series of site visits, recording videos orbiting around museum objects, industrial fixtures and everyday ephemera. Processing these through Metashape, I amassed a collection of models, virtualizing the world around me.",
+        "Exploring the models, I began to find ways to clip through them, looking behind, through or under, perspectives I couldn’t access in real life. The resulting views are both expansive and oddly intimate, at once landscape and x-ray. I catalogued and captured them, compiling them in this book.",
+        "The book is designed to act like the models, dimensional and evasive. Each capture extends across a folded spread, requiring the reader to flatten the folded edge to extend the view. Each image is also labeled with its subject and location in captions hidden behind the folds.",
+        "Bringing a phone to the NFC tag in the bottom corner of a page opens an interactive component, a larger panoramic view of the page's landscape. Within that frame, the reader can peer around from my impossible perspective, catching additional details that couldn’t fit in the book spreads."
+      ],
+      "advisors": "Megan McLarney",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Where Your Eyes Don't Go/DSCF6829.webp",
+          "type": "image",
+          "w": 5249,
+          "h": 4117
+        },
+        {
+          "src": "images/Where Your Eyes Don't Go/DSCF6838.webp",
+          "type": "image",
+          "w": 5432,
+          "h": 4160
+        },
+        {
+          "src": "images/Where Your Eyes Don't Go/DSCF6842.webp",
+          "type": "image",
+          "w": 5346,
+          "h": 4160
+        },
+        {
+          "src": "images/Where Your Eyes Don't Go/DSCF6857.webp",
+          "type": "image",
+          "w": 4160,
+          "h": 6240
+        },
+        {
+          "src": "images/Where Your Eyes Don't Go/DSCF6871.webp",
+          "type": "image",
+          "w": 4160,
+          "h": 6240
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202605,
+      "number": "04",
+      "slug": "where-your-eyes-dont-go",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Atlas",
+      "category": "Books",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Book",
+        "Offset printed, glue bound",
+        "8.5 × 11 in"
+      ],
+      "description": [
+        "Every year, RISD’s graduate Graphic Design cohort develops <em>Atlas</em>, a collaborative publication that situates us in place and time. An atlas is a bound collection of maps, charts, tables, diagrams, illustrations, texts, sequences, and indexes customarily designed to orient, find, discover, locate, and inform. This publication is the sum of 16 contributions, one from each student in the cohort — responses to the questions <em>Who am I?</em> and <em>Where am I?</em>",
+        "My spreads focus on the accumulation of stuff around me, and how I process it. I weave type through clutter at Big Top Flea Market in Olneyville, the Providence Athenaeum and Ocean State Job Lot. The spreads end with an index of every object pictured, as the objects recede and melt into a pattern of photogrammetry dots.",
+        "I designed the publication cover and front/back matter with Jacob Marcus, repurposing an inflatable globe as an envelope."
+      ],
+      "advisors": "Bethany Johns and Ramon Tejada",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Atlas/01 AtlasCovers.webp",
+          "type": "image",
+          "w": 6084,
+          "h": 3593
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Atlas/02 Interior/01 AtlasJosh.webp",
+              "type": "image",
+              "w": 3584,
+              "h": 4712
+            },
+            {
+              "src": "images/Atlas/02 Interior/02 AtlasJosh 2.webp",
+              "type": "image",
+              "w": 6916,
+              "h": 4638
+            },
+            {
+              "src": "images/Atlas/02 Interior/03 AtlasJosh 3.webp",
+              "type": "image",
+              "w": 6988,
+              "h": 4598
+            },
+            {
+              "src": "images/Atlas/02 Interior/04 AtlasJosh 6.webp",
+              "type": "image",
+              "w": 6968,
+              "h": 4760
+            },
+            {
+              "src": "images/Atlas/02 Interior/05 AtlasJosh 7.webp",
+              "type": "image",
+              "w": 7002,
+              "h": 4894
+            },
+            {
+              "src": "images/Atlas/02 Interior/06 AtlasJosh 8.webp",
+              "type": "image",
+              "w": 3724,
+              "h": 4782
+            }
+          ]
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202510,
+      "number": "05",
+      "slug": "atlas",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "Photo Survey",
+      "category": "Books",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Book",
+        "Offset printed, glue bound, risograph inserts",
+        "6 × 9 in"
+      ],
+      "description": [
+        "This publication showcases the work of RISD’s 2025 MFA Photography cohort. Developed with Cameron Burke and printed by Conveyor Studio, the book relies on show-through to recall the imperfections of focus and framing.",
+        "The book features 12 risograph prints, prepared with color-shift separation profiles by Travis Shaffer. After applying and calibrating the profiles, I risograph printed and trimmed the photos.",
+        "The titles and artist names are set in Unit by Karl Nawrot. On the cover, the typeface’s geometric forms separate to create a registration effect when the jacket is slid on or off. The body type is set in CMM Coda by Anna Cairns."
+      ],
+      "advisors": "",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Photo Survey/01 Photobook 1.webp",
+          "type": "image",
+          "w": 4202,
+          "h": 5963,
+          "padX": 26,
+          "padColor": "black"
+        },
+        {
+          "src": "images/Photo Survey/02 Photobook 11a.webp",
+          "type": "image",
+          "w": 4462,
+          "h": 3284
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Photo Survey/03 interior/01 Photobook 2.webp",
+              "type": "image",
+              "w": 7335,
+              "h": 5469
+            },
+            {
+              "src": "images/Photo Survey/03 interior/02 Photobook 3.webp",
+              "type": "image",
+              "w": 7353,
+              "h": 5535
+            },
+            {
+              "src": "images/Photo Survey/03 interior/03 Photobook 4.webp",
+              "type": "image",
+              "w": 7353,
+              "h": 5535
+            },
+            {
+              "src": "images/Photo Survey/03 interior/04 Photobook 5.webp",
+              "type": "image",
+              "w": 7353,
+              "h": 5535
+            },
+            {
+              "src": "images/Photo Survey/03 interior/05 Photobook 6.webp",
+              "type": "image",
+              "w": 7353,
+              "h": 5535
+            },
+            {
+              "src": "images/Photo Survey/03 interior/06 Photobook 8.webp",
+              "type": "image",
+              "w": 7442,
+              "h": 5461
+            },
+            {
+              "src": "images/Photo Survey/03 interior/07 Photobook 9.webp",
+              "type": "image",
+              "w": 7543,
+              "h": 5535
+            }
+          ]
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202507,
+      "number": "06",
+      "slug": "photo-survey",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "The Mezzanine",
+      "category": "Books",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Book",
+        "Laser printed, glue bound, laser etched cover",
+        "5.5 × 9.5 in"
+      ],
+      "description": [
+        "This book reinterprets Nicholson Baker’s 1982 novella <em>The Mezzanine</em>, which pursues non sequiturs and tangents to their fullest extent. Inspired by Baker’s writing, I documented the process of the book’s design through 25 inserts of my own, centered around the items that sparked my interest as I worked on it. These inserts interrupt the text like Baker’s own rambling footnotes, gradually emerging from the centers of spreads. On the reverse side of each insert, my writing wraps around the silhouette of each object, visible through the paper.",
+        "Anchoring the book’s design, the main text flows along right pages and footnotes run vertically between left pages, like a directed scavenger hunt for the reader. Moments of gradual motion, like changes in the width of the inserts, the position of the running chapter marker and the orientation of each chapter’s opening spread, recall the small-scale events that take place over the course of the book, and evoke the repeated image of the escalator. The cover hints at the insert system within, with a monochromatic laser-engraved design."
+      ],
+      "advisors": "Lucinda Hitchcock",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/The Mezzanine/01 MezzCover copy.webp",
+          "type": "image",
+          "w": 4000,
+          "h": 3001
+        },
+        {
+          "src": "images/The Mezzanine/02 MezzOpenDummy copy.webp",
+          "type": "image",
+          "w": 4000,
+          "h": 3091
+        },
+        {
+          "src": "images/The Mezzanine/03 MezzBottom.webp",
+          "type": "image",
+          "w": 3118,
+          "h": 2339
+        },
+        {
+          "src": "images/The Mezzanine/04 MEzz 2.webp",
+          "type": "image",
+          "w": 7089,
+          "h": 5838
+        },
+        {
+          "src": "images/The Mezzanine/05 MEzz 4.webp",
+          "type": "image",
+          "w": 10900,
+          "h": 6271
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202505,
+      "number": "07",
+      "slug": "the-mezzanine",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "Strikethrough",
+      "category": "Books",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Publication",
+        "Risograph printed, staple bound",
+        "7.5 × 10.25 in"
+      ],
+      "description": [
+        "A small-run publication that traces the evolution of geometric sans serif type over time. Starting with Herbert Bayer’s Proposal for a Universal Typeface, the magazine explores histories of geometric sans type, from Paul Renner’s enduring Futura to the distinctly '70s Blippo. By overlaying risograph inks, I could play with scale and color while a consistent system kept key information legible. Each spread features its own accent color to complement the blue of the underlying text, and the cover uses pink and yellow inks to create an abstract composite of Os from each of the typefaces discussed."
+      ],
+      "advisors": "Lucinda Hitchcock",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Strikethrough/01 TypeBooklet.webp",
+          "type": "image",
+          "w": 4716,
+          "h": 6288,
+          "padX": 25,
+          "padColor": "black"
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Strikethrough/02 carousel/01 TypeBooklet 2.webp",
+              "type": "image",
+              "w": 9093,
+              "h": 6404
+            },
+            {
+              "src": "images/Strikethrough/02 carousel/02 TypeBooklet 3.webp",
+              "type": "image",
+              "w": 9093,
+              "h": 6404
+            },
+            {
+              "src": "images/Strikethrough/02 carousel/03 TypeBooklet 4.webp",
+              "type": "image",
+              "w": 9093,
+              "h": 6293
+            },
+            {
+              "src": "images/Strikethrough/02 carousel/04 TypeBooklet 5.webp",
+              "type": "image",
+              "w": 9093,
+              "h": 6404
+            },
+            {
+              "src": "images/Strikethrough/02 carousel/05 TypeBooklet 6.webp",
+              "type": "image",
+              "w": 9093,
+              "h": 6404
+            },
+            {
+              "src": "images/Strikethrough/02 carousel/06 TypeBooklet 8.webp",
+              "type": "image",
+              "w": 9093,
+              "h": 6404
+            },
+            {
+              "src": "images/Strikethrough/02 carousel/07 TypeBooklet 7.webp",
+              "type": "image",
+              "w": 9093,
+              "h": 6404
+            }
+          ]
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202504,
+      "number": "08",
+      "slug": "strikethrough",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "Corners",
+      "category": "Books",
+      "year": "2024",
+      "details": [
+        "2024",
+        "Publication",
+        "Laser printed, staple bound",
+        "5.5 × 8.5 in"
+      ],
+      "description": [
+        "This booklet interprets a chapter from Gaston Bachelard’s <em>The Poetics of Space</em>, using the text as an inspiration for manipulation of type. Paragraphs are tilted and skewed to create unusual textures that maintain legibility as they bleed off the page. The booklet’s spreads show a progression of this concept, intensifying and becoming more eccentric until the end, where the text reaches a momentary pause. My photography provides contrasting visual textures and thematic resonances. The booklet is saddle-stitched, with a blue-gray vertical sleeve that acts as a double-sided title."
+      ],
+      "advisors": "Nancy Skolos",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Corners/01 Corners1.webp",
+          "type": "image",
+          "w": 3578,
+          "h": 5186,
+          "padX": 24.5,
+          "padColor": "black"
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Corners/02 carousel/01 Scan 2.webp",
+              "type": "image",
+              "w": 6646,
+              "h": 5312
+            },
+            {
+              "src": "images/Corners/02 carousel/02 Scan 3.webp",
+              "type": "image",
+              "w": 6646,
+              "h": 5224
+            },
+            {
+              "src": "images/Corners/02 carousel/03 Scan 6.webp",
+              "type": "image",
+              "w": 6646,
+              "h": 5224
+            },
+            {
+              "src": "images/Corners/02 carousel/04 Scan 7.webp",
+              "type": "image",
+              "w": 6646,
+              "h": 5224
+            },
+            {
+              "src": "images/Corners/02 carousel/05 Scan 8.webp",
+              "type": "image",
+              "w": 6646,
+              "h": 5224
+            },
+            {
+              "src": "images/Corners/02 carousel/06 Scan 9.webp",
+              "type": "image",
+              "w": 6646,
+              "h": 5224
+            },
+            {
+              "src": "images/Corners/02 carousel/07 Scan 10.webp",
+              "type": "image",
+              "w": 6646,
+              "h": 5224
+            }
+          ]
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202410,
+      "number": "09",
+      "slug": "corners",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "Plastic Soul",
+      "category": "Print",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Poster",
+        "Risograph printed",
+        "9 × 12 in"
+      ],
+      "description": [
+        "Poster and identity for RISD Sculpture's fall 2026 exhibit of digital fabrication work. I used Bambu Studio to simulate the effects of 3D printed infill on the type, set in ABC Galapagos and Oracle Triple."
+      ],
+      "advisors": "",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Plastic Soul/PlasticSoul2.webp",
+          "type": "image",
+          "w": 1613,
+          "h": 2168
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202612,
+      "number": "10",
+      "slug": "plastic-soul",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Additional Editions",
+      "category": "Print",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Exhibit, print production"
+      ],
+      "description": [
+        "Curatorial leadership, print production and language for the 2026 RISD Graphic Design MFA Biennial exhibition. Designed around the idea that graphic design is always representational and multiple, the exhibit included 300 copies of each work displayed, and offered bags to visitors to take away a complete, portable version of the show."
+      ],
+      "advisors": "",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Additional Editions/55570703256_9eed75a926_5k.webp",
+          "type": "image",
+          "w": 4637,
+          "h": 3312
+        },
+        {
+          "src": "images/Additional Editions/55579087864_1af28cdd83_5k.webp",
+          "type": "image",
+          "w": 4676,
+          "h": 3340
+        },
+        {
+          "src": "images/Additional Editions/55579095459_a0226b7821_4k.webp",
+          "type": "image",
+          "w": 4096,
+          "h": 2925
+        },
+        {
+          "src": "images/Additional Editions/55579095464_4028ff4566_k.webp",
+          "type": "image",
+          "w": 2048,
+          "h": 1463
+        },
+        {
+          "src": "images/Additional Editions/editionsbags.mp4",
+          "type": "video",
+          "w": 3120,
+          "h": 3120
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202610,
+      "number": "11",
+      "slug": "additional-editions",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Random Access",
+      "category": "Print",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Poster series, web tool",
+        "Inkjet prints"
+      ],
+      "description": [
+        "In 1988, researchers at Xerox PARC invented a method for storing data within images. Called DataGlyphs, it was swiftly patented and sold to a company that uses it for part numbering and counterfeit protection. Random Access revives this technology as a method for making digital space concrete. Across a series of posters, DataGlyph forms become the halftone screen for cyan, magenta and yellow channels, storing information at the scale of digital size.",
+        "Pulling images and text from Wikipedia, Random Access marries the machine and human readings of these images. From a distance, the DataGlyph screens blur, revealing the subtler color gradations of the original files. Up close, human sight falters and they break into a grid of diagonal lines. At a uniform halftone scale, their text length sets the limits of their physical size.",
+        "Holding a phone to the prints begins a progressive scanning process that slowly recovers the data about these seemingly contextless images. The machine reader parses each diagonal stroke into binary, then back into text. This translation shifts with the motion of the hand and the distance from the print, injecting strings of gibberish around fragmented writing."
+      ],
+      "advisors": "Anther Kiley and Ramon Tejada",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Random Access/glyphs_73x98_cmy.webp",
+          "type": "image",
+          "w": 1435,
+          "h": 1877
+        },
+        {
+          "src": "images/Random Access/glyphs_102x113_cmy.webp",
+          "type": "image",
+          "w": 1948,
+          "h": 2143
+        },
+        {
+          "src": "images/Random Access/glyphs_118x123_cmy.webp",
+          "type": "image",
+          "w": 2232,
+          "h": 2320
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202610,
+      "number": "12",
+      "slug": "random-access",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Human Resources",
+      "category": "Print",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Poster series, publication",
+        "Silkscreen, pen plotter, laser printed, accordion bound"
+      ],
+      "description": [
+        "In this project, I’ve assembled an army of human figures depicted in patent drawings. I find their abstraction entertaining and alienating; these people are reduced to outlines in service of some proprietary action or idea, stuck in a state of performing labor or being analyzed.",
+        "I began by collecting, scouring patent databases and slowly developing my own in miniature. Then I experimented with reproducing the forms — screenprinting and pen plotting them at human scale, altering the originals. Finally, I integrated new ideas (mine and others’), opening the database to interpretation via a public survey and authoring my own speculative patent drawings."
+      ],
+      "advisors": "Christopher and Kathleen Sleboda",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Human Resources/01 DSC01654.webp",
+          "type": "image",
+          "w": 4339,
+          "h": 2848
+        },
+        {
+          "src": "images/Human Resources/02 DSC01660.webp",
+          "type": "image",
+          "w": 6000,
+          "h": 4000
+        },
+        {
+          "src": "images/Human Resources/03 DSC01683.webp",
+          "type": "image",
+          "w": 4029,
+          "h": 3309
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Human Resources/04 Booklet/01 DSCF6827.webp",
+              "type": "image",
+              "w": 4160,
+              "h": 5356
+            },
+            {
+              "src": "images/Human Resources/04 Booklet/02 DSCF6795.webp",
+              "type": "image",
+              "w": 6240,
+              "h": 4160
+            },
+            {
+              "src": "images/Human Resources/04 Booklet/03 DSCF6815.webp",
+              "type": "image",
+              "w": 5344,
+              "h": 3977
+            },
+            {
+              "src": "images/Human Resources/04 Booklet/04 DSCF6818.webp",
+              "type": "image",
+              "w": 3153,
+              "h": 4001
+            }
+          ]
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202605,
+      "number": "13",
+      "slug": "human-resources",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "The Electro-Library",
+      "category": "Print",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Publication",
+        "Inkjet printed",
+        "24 × 24 in"
+      ],
+      "description": [
+        "The IBM Selectric typewriter was a particular feat of engineering and created an unique type object, known as a type element or typeball. The Selectric would spin and tilt these metal-coated spheres to print letters, allowing for swappable, interchangeable fonts. For this fold-out accordion book, I documented them alongside their digital revivals. The book unfolds in a zig-zag shape of brightly colored squares, mimicking the colors of IBM advertisements. It can be read either as a handheld book or a larger poster.",
+        "The text comes from the writing of designer El Lissitzky, who pioneered ideas about book-space in the 1920s and 30s. On the reverse side of the publication, his words wind around the folded squares, forming a curving snake of unbroken language."
+      ],
+      "advisors": "Doug Scott",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/The Electro-Library/01 Lizzanim.mp4",
+          "type": "video",
+          "w": 2000,
+          "h": 2000,
+          "padX": -10.5,
+          "padY": -11.5
+        },
+        {
+          "src": "images/The Electro-Library/02 LissitzkyOverviewInner.webp",
+          "type": "image",
+          "w": 3000,
+          "h": 3000,
+          "padX": -6.5,
+          "padY": -5.5
+        },
+        {
+          "src": "images/The Electro-Library/03 LissitzkyOverviewOuter.webp",
+          "type": "image",
+          "w": 3000,
+          "h": 3000,
+          "padX": -6.5,
+          "padY": -4
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/The Electro-Library/04 Pages/01 lissitzkyJosh 1.webp",
+              "type": "image",
+              "w": 7407,
+              "h": 3796
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/02 lissitzkyJosh 2.webp",
+              "type": "image",
+              "w": 7367,
+              "h": 3775
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/03 lissitzkyJosh 3.webp",
+              "type": "image",
+              "w": 7291,
+              "h": 3737
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/04 lissitzkyJosh 4.webp",
+              "type": "image",
+              "w": 7346,
+              "h": 3709
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/05 lissitzkyJosh 5.webp",
+              "type": "image",
+              "w": 7289,
+              "h": 3734
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/06 lissitzkyJosh 6.webp",
+              "type": "image",
+              "w": 7407,
+              "h": 3795
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/07 lissitzkyJosh 7.webp",
+              "type": "image",
+              "w": 7407,
+              "h": 3795
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/08 lissitzkyJosh 8.webp",
+              "type": "image",
+              "w": 7407,
+              "h": 3795
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/09 lissitzkyJosh 9.webp",
+              "type": "image",
+              "w": 3888,
+              "h": 3750
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/10 lissitzkyJosh 10.webp",
+              "type": "image",
+              "w": 7392,
+              "h": 3874
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/11 lissitzkyJosh 11.webp",
+              "type": "image",
+              "w": 7344,
+              "h": 3716
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/12 lissitzkyJosh 12.webp",
+              "type": "image",
+              "w": 7389,
+              "h": 3795
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/13 lissitzkyJosh 13.webp",
+              "type": "image",
+              "w": 7301,
+              "h": 3750
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/14 lissitzkyJosh 14.webp",
+              "type": "image",
+              "w": 7424,
+              "h": 3813
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/15 lissitzkyJosh 15.webp",
+              "type": "image",
+              "w": 7451,
+              "h": 3827
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/16 lissitzkyJosh 16.webp",
+              "type": "image",
+              "w": 3775,
+              "h": 3827
+            },
+            {
+              "src": "images/The Electro-Library/04 Pages/17 lissitzkyJosh.webp",
+              "type": "image",
+              "w": 3803,
+              "h": 3900
+            }
+          ]
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202511,
+      "number": "14",
+      "slug": "the-electro-library",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "The Stony Brook Press",
+      "category": "Print",
+      "year": "2018-2022",
+      "details": [
+        "2018-2022",
+        "Publication, identity",
+        "Digital offset printed",
+        "8 × 10.5 in"
+      ],
+      "description": [
+        "From 2018 to 2022, I designed print layouts and digital graphics for The Stony Brook Press, my undergraduate campus magazine.",
+        "In 2019, I redesigned the identity of the magazine, and I became editor-in-chief in 2021.",
+        "My illustrations and layouts have received awards from the Press Club of Long Island and the College Media Association."
+      ],
+      "advisors": "",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/The Stony Brook Press/01 carousel/01 Bones1.webp",
+              "type": "image",
+              "w": 1920,
+              "h": 1242
+            },
+            {
+              "src": "images/The Stony Brook Press/01 carousel/02 Bones2.webp",
+              "type": "image",
+              "w": 1920,
+              "h": 1243
+            },
+            {
+              "src": "images/The Stony Brook Press/01 carousel/03 Bones3.webp",
+              "type": "image",
+              "w": 1920,
+              "h": 1241
+            }
+          ]
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/The Stony Brook Press/02 carousel/01 Bloomberg1.webp",
+              "type": "image",
+              "w": 1920,
+              "h": 1243
+            },
+            {
+              "src": "images/The Stony Brook Press/02 carousel/02 Bloomberg2.webp",
+              "type": "image",
+              "w": 1920,
+              "h": 1242
+            }
+          ]
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/The Stony Brook Press/03 carousel/01 Mars1.webp",
+              "type": "image",
+              "w": 1920,
+              "h": 1243
+            },
+            {
+              "src": "images/The Stony Brook Press/03 carousel/02 Mars2.webp",
+              "type": "image",
+              "w": 1920,
+              "h": 1243
+            }
+          ]
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/The Stony Brook Press/04 carousel/01 Dreamcast1.webp",
+              "type": "image",
+              "w": 3840,
+              "h": 2485
+            },
+            {
+              "src": "images/The Stony Brook Press/04 carousel/02 Dreamcast2.webp",
+              "type": "image",
+              "w": 1920,
+              "h": 1243
+            }
+          ]
+        },
+        {
+          "src": "images/The Stony Brook Press/05 Thrift1.webp",
+          "type": "image",
+          "w": 1920,
+          "h": 1244
+        },
+        {
+          "src": "images/The Stony Brook Press/06 Powerlines1.webp",
+          "type": "image",
+          "w": 1920,
+          "h": 1242
+        },
+        {
+          "src": "images/The Stony Brook Press/07 Bash1.webp",
+          "type": "image",
+          "w": 3208,
+          "h": 2075
+        },
+        {
+          "src": "images/The Stony Brook Press/08 BLMPoem.webp",
+          "type": "image",
+          "w": 1920,
+          "h": 1243
+        },
+        {
+          "src": "images/The Stony Brook Press/09 GSEU1.webp",
+          "type": "image",
+          "w": 3208,
+          "h": 2075
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202200,
+      "number": "15",
+      "slug": "the-stony-brook-press",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "Type Elements",
+      "category": "3D",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Sculptures, installation",
+        "3D printed, rubber cast, painted, carbon paper on foam core"
+      ],
+      "description": [
+        "I’m a few decades removed from understanding the IBM Selectric’s typeball as a functional object, but I appreciate its beautiful Rosetta Stone quality. I’m also fascinated by its complicated mechanics, how the Selectric turns type into a series of mechanical motions.",
+        "In this sculptural series, I asked myself how a human might directly operate a typeball. I scanned a variety of them at RISD’s Edna Lawrence Nature Lab, superimposing the scans on striking implements — a baseball bat, a bowling ball, even a medieval mace. I fabricated the tools through a combination of 3D printing, mold-casting and spraypainting. Installed in a gallery space, viewers held and used the objects to make abstract typographic impressions on carbon-paper posters."
+      ],
+      "advisors": "Gail Dodge",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Type Elements/Bowl - 1 copy.webp",
+          "type": "image",
+          "w": 1896,
+          "h": 2682
+        },
+        {
+          "src": "images/Type Elements/IMG_5947.webp",
+          "type": "image",
+          "w": 4284,
+          "h": 5712
+        },
+        {
+          "src": "images/Type Elements/IMG_5954.webp",
+          "type": "image",
+          "w": 5712,
+          "h": 4284
+        },
+        {
+          "src": "images/Type Elements/IMG_5959.webp",
+          "type": "image",
+          "w": 4284,
+          "h": 5712
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Type Elements/impressions/typebalCarbon2.webp",
+              "type": "image",
+              "w": 3300,
+              "h": 5101
+            },
+            {
+              "src": "images/Type Elements/impressions/typebalCarbon3.webp",
+              "type": "image",
+              "w": 3300,
+              "h": 5101
+            },
+            {
+              "src": "images/Type Elements/impressions/typebalCarbon.webp",
+              "type": "image",
+              "w": 3300,
+              "h": 5101
+            }
+          ]
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202612,
+      "number": "16",
+      "slug": "type-elements",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Everything Must Go",
+      "category": "3D",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Plaster casts, documents, ephemera",
+        "Risograph printed, laser cut stamps, vinyl signage"
+      ],
+      "description": [
+        "In April 2026, I visited six estate sales to investigate the detritus of lives. I was met with so much vivid personal detail without knowing what to make of it, so I obsessively documented the spaces I found, taking hundreds of photos, scanning some rooms and buying more than a few things.",
+        "I began organizing my findings, grouping photos into thematic folders and naming each photo by the objects pictured within.",
+        "I brought back a selection of these objects through Everything Must Go Memory Liquidation, an invented estate sale company that disassembles and redistributes these disconnected totemic objects in exchange for new ones. It proposes a world in which possessions become functionless, purely symbolic fragments of their former owners, and the need to liquidate them emerges from a drive to scatter these pieces, to become strangely intimate with somebody else’s stuff — that incidental feeling I got walking through their homes.",
+        "I selected key items I photographed, isolating them and running them through a heightfield map process, where luminance is converted to depth. I 3D printed the results, pressing the prints into clay and pouring plaster to create the final objects. These are shaped by the perspectives and limits of my original photos, the weirdness of the conversion logic, and the imperfections of the casting, resembling literally liquified memory.",
+        "Tabling in public, I displayed the casts in lot boxes much like the ones I saw at the sales, or those I’ve seen in archival collections. I created a detailed record-keeping system with inventory tags and intake forms, and designed the ephemera of the company — a hazmat uniform, a yard sign, a set of rubber stamps. Viewers can take a figure from a box in exchange for their own object-memory, AirDropped to me in a photo and described in an intake form, to cast additional pieces and keep the inventory in rotation."
+      ],
+      "advisors": "Kelsey Elder and kathy wu",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Everything Must Go/01 DSCF7517.webp",
+          "type": "image",
+          "w": 4160,
+          "h": 6240
+        },
+        {
+          "src": "images/Everything Must Go/02 DSCF7552.webp",
+          "type": "image",
+          "w": 4160,
+          "h": 6240
+        },
+        {
+          "src": "images/Everything Must Go/03 DSCF7640.webp",
+          "type": "image",
+          "w": 4160,
+          "h": 6240
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Everything Must Go/04 models/01 Screenshot 2026-05-19 at 4.22.08 PM.webp",
+              "type": "image",
+              "w": 1994,
+              "h": 1119,
+              "padX": 8.5,
+              "padY": 8.5,
+              "padColor": "black"
+            },
+            {
+              "src": "images/Everything Must Go/04 models/02 Screenshot 2026-05-19 at 10.24.56 AM.webp",
+              "type": "image",
+              "w": 2242,
+              "h": 1566,
+              "padX": 7.5,
+              "padY": 7.5,
+              "padColor": "black"
+            },
+            {
+              "src": "images/Everything Must Go/04 models/03 Screenshot 2026-05-19 at 10.25.27 AM.webp",
+              "type": "image",
+              "w": 2716,
+              "h": 1179,
+              "padX": 8,
+              "padY": 8,
+              "padColor": "black"
+            },
+            {
+              "src": "images/Everything Must Go/04 models/04 Screenshot 2026-05-19 at 10.25.59 AM.webp",
+              "type": "image",
+              "w": 2471,
+              "h": 1157,
+              "padX": 7.5,
+              "padY": 7.5,
+              "padColor": "black"
+            }
+          ]
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202605,
+      "number": "17",
+      "slug": "everything-must-go",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Trash Ceramics",
+      "category": "3D",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Motion series, ceramic sculptures",
+        "Slipcast stoneware from 3D print positive"
+      ],
+      "description": [
+        "Looking for flattened, incomplete scraps of garbage along my street, I became a human scanner.",
+        "To render ceramics from these scraps, I pulled the subjects from their backgrounds, compressing them into continuous, monochrome shapes. A revolve function allowed me to take these silhouettes and move them in space, turning the part into a guess at a whole object. I noticed that one silhouette could make dozens of variants just by rotating about its center.",
+        "They land back in the physical world as slip-casted ceramics, materially very different from their parent objects, but glazed in similar colors."
+      ],
+      "advisors": "Kelsey Elder and kathy wu",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Trash Ceramics/01 ceramictrsh - 1 copy.webp",
+          "type": "image",
+          "w": 1581,
+          "h": 2322
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Trash Ceramics/02 Gif/01 Adobe Express - CandyLoop.webp",
+              "type": "image",
+              "w": 800,
+              "h": 560,
+              "padX": 7,
+              "padY": 7,
+              "padColor": "black"
+            },
+            {
+              "src": "images/Trash Ceramics/02 Gif/02 Adobe Express - CupLoop.webp",
+              "type": "image",
+              "w": 768,
+              "h": 536,
+              "padX": 5,
+              "padY": 5,
+              "padColor": "black"
+            },
+            {
+              "src": "images/Trash Ceramics/02 Gif/03 Adobe Express - PinkLoop.webp",
+              "type": "image",
+              "w": 766,
+              "h": 554,
+              "padX": 6,
+              "padY": 6,
+              "padColor": "black"
+            },
+            {
+              "src": "images/Trash Ceramics/02 Gif/04 Adobe Express - SockLoop.webp",
+              "type": "image",
+              "w": 774,
+              "h": 542,
+              "padX": 6.5,
+              "padY": 6.5,
+              "padColor": "black"
+            }
+          ]
+        },
+        {
+          "src": "images/Trash Ceramics/03 VarCeramicstr.webp",
+          "type": "image",
+          "w": 3821,
+          "h": 10000,
+          "padX": 3.5,
+          "padY": 3.5,
+          "padColor": "black"
+        },
+        {
+          "src": "images/Trash Ceramics/04 IMG_1327.webp",
+          "type": "image",
+          "w": 3487,
+          "h": 2615
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202603,
+      "number": "18",
+      "slug": "trash-ceramics",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Space Dust",
+      "category": "3D",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Motion series, fabric installation",
+        "Silk organza inkjet print",
+        "20 × 36 in"
+      ],
+      "description": [
+        "This motion series began with video, an interesting dimensional go-between, flat like a photo but able to resolve more detail through the movement of the camera. I revolved around subjects in my environment, and the frames of these videos created an overlapping multi-perspective from which 3D models were built.",
+        "I passed the frames into Metashape, a photogrammetry tool. The software draws points where two or more frames of the video intersect, producing a ghostly cloud. Through the process of sorting of space and color, the pieces spread across many images were joined in one object again.",
+        "Landing the floor polisher I scanned and digitized, I split the cloud into sections by depth, printing them onto seven sheets of silk. When hung in space, they become a translucent recreation of the original, at scale. Hanging in midair and moving with wind, its new material form is at odds with its original mechanical density. To achieve a similar effect on a screen, I animated the cross sections into sweeping beams of light. Like the silk, these seem to make the source translucent and transient."
+      ],
+      "advisors": "Kelsey Elder and kathy wu",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Space Dust/ClarkeFocusII.webp",
+          "type": "image",
+          "w": 1500,
+          "h": 1089
+        },
+        {
+          "src": "images/Space Dust/clarkefocussilkt - 1.webp",
+          "type": "image",
+          "w": 4284,
+          "h": 5712
+        },
+        {
+          "src": "images/Space Dust/IMG_0914.webp",
+          "type": "image",
+          "w": 2716,
+          "h": 1836
+        },
+        {
+          "src": "images/Space Dust/IMG_0915.webp",
+          "type": "image",
+          "w": 2549,
+          "h": 1782
+        },
+        {
+          "src": "images/Space Dust/IMG_0916.webp",
+          "type": "image",
+          "w": 2331,
+          "h": 1878
+        },
+        {
+          "src": "images/Space Dust/IMG_0917.webp",
+          "type": "image",
+          "w": 2618,
+          "h": 1876
+        },
+        {
+          "src": "images/Space Dust/IMG_0918.webp",
+          "type": "image",
+          "w": 2888,
+          "h": 1406
+        },
+        {
+          "src": "images/Space Dust/IMG_0919.webp",
+          "type": "image",
+          "w": 2678,
+          "h": 1438
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202602,
+      "number": "19",
+      "slug": "space-dust",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Radio Printer",
+      "category": "3D",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Device",
+        "Portable radio, Raspberry Pi, audio monitor, thermal printer, acrylic",
+        "12 × 12 × 18 in"
+      ],
+      "description": [
+        "Inspired by QSL postcards sent and received by radio operators, this device listens to the radio and transcribes what it hears.",
+        "The radio printer is composed of the guts of a portable radio, which feeds audio into a sonic visualizer screen and a Raspberry Pi. The Pi uses an on-device speech-to-text model to write words, which are typeset and immediately output by a thermal printer. The orange tuning knob invites the viewer to change the station, interrupting the flow of type. Installed in space, the transcribed text forms a pile on the floor.",
+        "The typesetting system includes a confidence metric — the worse the transcription becomes, the more the Pi injects random strings of unicode static, chopping up the words and upsetting the baseline.",
+        "To extend this idea of complete visibility into the design of the object itself, all components are visible on its transparent plastic base."
+      ],
+      "advisors": "Bethany Johns and Ramon Tejada",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Radio Printer/01 Screenshot 2026-12-19 at 12.35.38 AM.webp",
+          "type": "image",
+          "w": 1348,
+          "h": 1812
+        },
+        {
+          "src": "images/Radio Printer/02 RadioPrinter1.webp",
+          "type": "image",
+          "w": 5378,
+          "h": 8064
+        },
+        {
+          "src": "images/Radio Printer/03 Scrolls.webp",
+          "type": "image",
+          "w": 6790,
+          "h": 7242
+        },
+        {
+          "src": "images/Radio Printer/04 static2.webp",
+          "type": "image",
+          "w": 4032,
+          "h": 3024
+        },
+        {
+          "src": "images/Radio Printer/05 Static.webp",
+          "type": "image",
+          "w": 4032,
+          "h": 3024
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202512,
+      "number": "20",
+      "slug": "radio-printer",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "Poor Theory",
+      "category": "3D",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Sculpture, dimensional type",
+        "Laser cut acrylic"
+      ],
+      "description": [
+        "Responding to Ackbar Abbas’ <em>Poor Theory: Notes Toward a Manifesto</em>, Clara Cayosa and I created a three-dimensional, sculptural piece of typography.",
+        "Beginning with scrap pieces of laser cut acrylic, we created a set of modular pieces, which we assembled into the structure. We mapped our writing onto the arranged pieces, disassembled the structure and engraved each piece, creating distortion throughout the type.",
+        "Although it can be read best in this assembled form, the set is designed to be infinitely remixable, with notches providing multiple potential joining points."
+      ],
+      "advisors": "Pouya Ahmadi",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Poor Theory/MoreImagesTK.webp",
+          "type": "image",
+          "w": 1500,
+          "h": 1946
+        },
+        {
+          "src": "images/Poor Theory/PoorTheoryPhoto_34.webp",
+          "type": "image",
+          "w": 6000,
+          "h": 4000
+        },
+        {
+          "src": "images/Poor Theory/PoorTheoryPhoto_132.webp",
+          "type": "image",
+          "w": 2500,
+          "h": 1667
+        },
+        {
+          "src": "images/Poor Theory/PoorTheoryPhoto_179.webp",
+          "type": "image",
+          "w": 5230,
+          "h": 3486
+        },
+        {
+          "src": "images/Poor Theory/PoorTheoryTeardownsml.mp4",
+          "type": "video",
+          "w": 1920,
+          "h": 1288
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202510,
+      "number": "21",
+      "slug": "poor-theory",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "Pipeface",
+      "category": "Type",
+      "year": "2026",
+      "details": [
+        "2026",
+        "Typeface, motion, specimen",
+        "Risograph printed",
+        "11 × 17 in"
+      ],
+      "description": [
+        "A variable font born from a Popular Mechanics pipe fitting guide found in a Bristol, RI basement. Its puzzle pieces became component building blocks for letterforms, and the font became a testing ground for simulating three dimensions in the two-dimensional world of type. Pivoting around the X and Y axes, words and paragraphs become objects with industrial materiality, suitable for motion as well as static typesetting."
+      ],
+      "advisors": "Kelsey Elder",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Pipeface/PipefaceMedia3D.mp4",
+          "type": "video",
+          "w": 2000,
+          "h": 1800
+        },
+        {
+          "src": "images/Pipeface/PipefaceMediaLaminar.mp4",
+          "type": "video",
+          "w": 2400,
+          "h": 800
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Pipeface/Specimen/PipeSpecimen 2.webp",
+              "type": "image",
+              "w": 2700,
+              "h": 1755
+            },
+            {
+              "src": "images/Pipeface/Specimen/PipeSpecimen 3.webp",
+              "type": "image",
+              "w": 2700,
+              "h": 1739
+            }
+          ]
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202612,
+      "number": "22",
+      "slug": "pipeface",
+      "oldAddress": false,
+      "placeholderImages": false
+    },
+    {
+      "title": "Particular",
+      "category": "Type",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Typeface, specimen",
+        "Risograph printed",
+        "5.5 × 8.5 in"
+      ],
+      "description": [
+        "A text face inspired by Douglas Adams’ <em>Hitchhiker’s Guide to the Galaxy.</em> Influenced by stocky serifs like Clarendon, Melior and Gimlet, Particular merges a mechanical build with bounciness to match the sci-fi humor of the book. One of its signature features, a vertical serif with a curve interrupted by a sharp right angle, appears at the terminals of letters like r, g and f. Drawn by hand and digitally mastered."
+      ],
+      "advisors": "Cyrus Highsmith",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Particular/01 Specimen/01 Screenshot 2026-12-19 at 12.18.59 AM.webp",
+              "type": "image",
+              "w": 1046,
+              "h": 1600,
+              "padX": 14.5,
+              "padColor": "black"
+            },
+            {
+              "src": "images/Particular/01 Specimen/02 Screenshot 2026-12-19 at 12.19.04 AM.webp",
+              "type": "image",
+              "w": 1036,
+              "h": 1608
+            },
+            {
+              "src": "images/Particular/01 Specimen/03 Screenshot 2026-12-19 at 12.19.09 AM.webp",
+              "type": "image",
+              "w": 1036,
+              "h": 1582
+            }
+          ]
+        },
+        {
+          "src": "images/Particular/02 Screenshot-2025-12-16-at-11.43.08PM.webp",
+          "type": "image",
+          "w": 1500,
+          "h": 944
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202505,
+      "number": "23",
+      "slug": "particular",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "Mistaken Point",
+      "category": "Identity",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Identity proposal",
+        "Digital assets, publication, advertisements, signage"
+      ],
+      "description": [
+        "Mistaken Point Ecological Reserve is a UNESCO World Heritage site located in Newfoundland and Labrador, Canada. It is best known for its wealth of Ediacaran fossils, providing a glimpse into the beginnings of multicellular life on Earth.",
+        "This identity concept embraces those themes, with a mark inspired by cell division and a design system that centers the site’s fossils in bold colors. All materials are typeset in BVH Anto Rounded.",
+        "For the identity, I developed stationery for the site, three print advertisements, an informational booklet, a site sign, a web landing page and a van wrap."
+      ],
+      "advisors": "Doug Scott",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Mistaken Point/01 Screenshot-2025-12-19-at-12.28.09PM.webp",
+          "type": "image",
+          "w": 2962,
+          "h": 804,
+          "padX": 4.5,
+          "padY": 4.5,
+          "padColor": "white",
+          "featured": false
+        },
+        {
+          "src": "images/Mistaken Point/02 Screenshot-2025-12-19-at-12.28.17PM.webp",
+          "type": "image",
+          "w": 3000,
+          "h": 718,
+          "padX": 4.5,
+          "padY": 4.5,
+          "padColor": "white",
+          "featured": false
+        },
+        {
+          "src": "images/Mistaken Point/03 Screenshot-2025-12-19-at-12.28.41PM.webp",
+          "type": "image",
+          "w": 3000,
+          "h": 1142,
+          "padX": 3.5,
+          "padY": 3.5,
+          "padColor": "white",
+          "featured": false
+        },
+        {
+          "src": "images/Mistaken Point/04 Screenshot-2025-12-19-at-12.28.53PM.webp",
+          "type": "image",
+          "w": 2342,
+          "h": 1274,
+          "padX": 7.5,
+          "padY": 3,
+          "padColor": "white"
+        },
+        {
+          "src": "images/Mistaken Point/05 Screenshot-2025-12-19-at-12.29.32PM.webp",
+          "type": "image",
+          "w": 600,
+          "h": 1725,
+          "padX": 6,
+          "padY": 6,
+          "padColor": "white",
+          "featured": false
+        },
+        {
+          "src": "images/Mistaken Point/06 Screenshot-2025-12-19-at-12.29.53PM.webp",
+          "type": "image",
+          "w": 2048,
+          "h": 1380,
+          "padX": 1.5,
+          "padY": 1.5,
+          "padColor": "white",
+          "featured": false
+        },
+        {
+          "src": "images/Mistaken Point/07 Screenshot-2025-12-19-at-12.30.01PM.webp",
+          "type": "image",
+          "w": 2530,
+          "h": 1270,
+          "padX": 1,
+          "padY": 1,
+          "padColor": "white",
+          "featured": false
+        },
+        {
+          "src": "images/Mistaken Point/08 Screenshot-2025-12-19-at-12.30.10PM.webp",
+          "type": "image",
+          "w": 512,
+          "h": 778,
+          "padX": 2,
+          "padY": 2,
+          "padColor": "white",
+          "featured": false
+        },
+        {
+          "src": "images/Mistaken Point/09 Screenshot-2025-12-19-at-12.30.17PM.webp",
+          "type": "image",
+          "w": 1200,
+          "h": 696,
+          "padX": 2.5,
+          "padY": 2.5,
+          "padColor": "white",
+          "featured": false
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202512,
+      "number": "24",
+      "slug": "mistaken-point",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "Static Cling",
+      "category": "Identity",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Identity proposal",
+        "Posters, ephemera, motion, digital graphics"
+      ],
+      "description": [
+        "Identity concept for a festival of indie rock’s finest musicians, spread over two weeks with identical lineups. I curated the lineup to include artists who explore loud, frantic rock as well as more intimate songs. The festival’s first “static” weekend features noisy sets in Providence’s Cranston Street Armory, while the second “cling” weekend features quieter acoustic sets outside the armory in Dexter Training Ground Park. The identity takes inspiration from ASCII art, with a wordmark made from monospaced slashes and parentheses. The concept was built out to include posters, ephemera, wearables, animations and supergraphics."
+      ],
+      "advisors": "Lucinda Hitchcock",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Static Cling/01 carousel/01 static3.webp",
+              "type": "image",
+              "w": 2000,
+              "h": 2998,
+              "padX": 16.5,
+              "padColor": "black"
+            },
+            {
+              "src": "images/Static Cling/01 carousel/02 static.webp",
+              "type": "image",
+              "w": 2000,
+              "h": 2998
+            },
+            {
+              "src": "images/Static Cling/01 carousel/03 static2.webp",
+              "type": "image",
+              "w": 2000,
+              "h": 2998
+            }
+          ]
+        },
+        {
+          "src": "images/Static Cling/02 NYPoster-copy.webp",
+          "type": "image",
+          "w": 1500,
+          "h": 1000
+        },
+        {
+          "src": "images/Static Cling/03 Screenshot-2025-12-19-at-1.01.52PM.webp",
+          "type": "image",
+          "w": 1500,
+          "h": 942
+        },
+        {
+          "src": "images/Static Cling/04 BackDrop.webp",
+          "type": "image",
+          "w": 3000,
+          "h": 1714
+        },
+        {
+          "src": "images/Static Cling/05 Postcard.webp",
+          "type": "image",
+          "w": 1500,
+          "h": 965
+        },
+        {
+          "src": "images/Static Cling/06 wristbands.webp",
+          "type": "image",
+          "w": 3000,
+          "h": 1667
+        },
+        {
+          "src": "images/Static Cling/07 LanyardVIP.webp",
+          "type": "image",
+          "w": 2500,
+          "h": 1750
+        },
+        {
+          "src": "images/Static Cling/08 StaticAnim2.webp",
+          "type": "image",
+          "w": 1510,
+          "h": 1819
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202504,
+      "number": "25",
+      "slug": "static-cling",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "Higher Ground",
+      "category": "Identity",
+      "year": "2022",
+      "details": [
+        "2022",
+        "Identity",
+        "Digital assets"
+      ],
+      "description": [
+        "Higher Ground is an original podcast from WSHU Public Radio. The series seeks to understand the gravity of climate change through field trips across Long Island and Connecticut. It was supported by the Alan Alda Center for Communicating Science and the Kavli Foundation, nationally syndicated through American Public Media and featured on NPR's Science Friday. In October 2022, it won an award from the National Academies of Sciences, Engineering and Medicine.",
+        "For its second season, I developed an overarching brand, logo and style for the podcast, and graphics for its landing page."
+      ],
+      "advisors": "",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Higher Ground/01 90-1.webp",
+          "type": "image",
+          "w": 1760,
+          "h": 592
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "images/Higher Ground/02 Episodes/01 HigherGround2E4a.webp",
+              "type": "image",
+              "w": 2550,
+              "h": 2550
+            },
+            {
+              "src": "images/Higher Ground/02 Episodes/02 HigherGround2Ep1.webp",
+              "type": "image",
+              "w": 2550,
+              "h": 2550
+            },
+            {
+              "src": "images/Higher Ground/02 Episodes/03 HigherGround2Ep5.webp",
+              "type": "image",
+              "w": 2550,
+              "h": 2550
+            },
+            {
+              "src": "images/Higher Ground/02 Episodes/04 HigherGround2Ep6.webp",
+              "type": "image",
+              "w": 2550,
+              "h": 2550
+            },
+            {
+              "src": "images/Higher Ground/02 Episodes/05 HigherGround2Ep7.webp",
+              "type": "image",
+              "w": 2550,
+              "h": 2550
+            },
+            {
+              "src": "images/Higher Ground/02 Episodes/06 HigherGround2Ep8.webp",
+              "type": "image",
+              "w": 2550,
+              "h": 2550
+            },
+            {
+              "src": "images/Higher Ground/02 Episodes/07 HigherGround2EpRubik2.webp",
+              "type": "image",
+              "w": 2550,
+              "h": 2550
+            },
+            {
+              "src": "images/Higher Ground/02 Episodes/08 HigherGround2Eps3.webp",
+              "type": "image",
+              "w": 2550,
+              "h": 2550
+            }
+          ]
+        },
+        {
+          "src": "images/Higher Ground/03 HGScreenshot.webp",
+          "type": "image",
+          "w": 1151,
+          "h": 2288,
+          "padX": 24,
+          "padColor": "black"
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202200,
+      "number": "26",
+      "slug": "higher-ground",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "The Oracle of Pieces",
+      "category": "Screen",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Website"
+      ],
+      "description": [
+        "IKEA’s replacement part program offers thousands of pieces shipped for free. I wanted to take that dataset and completely separate it from the context of furniture repair.",
+        "The result is this online fortune-telling device, which hints at its point of origin through screw head graphics and a genie I nicknamed Ike.",
+        "Using a web scraper, I built my own database of these spare parts and assign them based on data like IP address and time of day, as well as responses to the site’s questions. I also wrote and built my own name and description database, which uses a similar probability system."
+      ],
+      "advisors": "Minkyoung Kim",
+      "link": "https://joshjosephdesign.github.io/projects/p2-change-over-time/oracle.html",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/The Oracle of Pieces/Screenshot 2025-12-16 at 10.34.44 PM.webp",
+          "type": "image",
+          "w": 3220,
+          "h": 1938
+        },
+        {
+          "src": "images/The Oracle of Pieces/Screenshot 2025-12-16 at 10.34.56 PM.webp",
+          "type": "image",
+          "w": 1379,
+          "h": 812
+        },
+        {
+          "src": "images/The Oracle of Pieces/Screenshot 2025-12-16 at 10.35.29 PM.webp",
+          "type": "image",
+          "w": 988,
+          "h": 1260
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202512,
+      "number": "27",
+      "slug": "oracle-of-pieces",
+      "oldAddress": true,
+      "placeholderImages": false
+    },
+    {
+      "title": "Matrix",
+      "category": "Screen",
+      "year": "2025",
+      "details": [
+        "2025",
+        "Glyph set, motion"
+      ],
+      "description": [
+        "A series of 303 unique forms from a grid of trapezoidal and linear shapes. This matrix allowed for moments of symmetry and asymmetry, which I explored as I built out this library of shapes. Resulting formal elements recall machine parts, modern architecture and the blockiness of low-resolution type."
+      ],
+      "advisors": "Christopher and Kathleen Sleboda",
+      "link": "",
+      "mediaColumn": [],
+      "images": [
+        {
+          "src": "images/Matrix/01 Artboard  Matrix.mp4",
+          "type": "video",
+          "w": 1440,
+          "h": 1492,
+          "padX": 8,
+          "padY": 8,
+          "padColor": "white"
+        }
+      ],
+      "scale": null,
+      "order": null,
+      "sortDate": 202503,
+      "number": "28",
+      "slug": "matrix",
+      "oldAddress": true,
+      "placeholderImages": false
+    }
+  ],
+  "allTitles": [
+    "Nonsuch",
+    "Corners",
+    "Open Up/Milky Way",
+    "Pavimenti",
+    "Vertex/Face",
+    "Armilla",
+    "Saki Mafundikwa & Afrikan Writing",
+    "Lustig/Sahre",
+    "Content",
+    "Ask App Not To Track",
+    "Strikethrough",
+    "Static Cling",
+    "The Mezzanine",
+    "Stencil",
+    "Tile",
+    "Matrix",
+    "140 Rocks",
+    "Vertebrae",
+    "Nest",
+    "For Parts",
+    "Boooiiing",
+    "Particular",
+    "Sculptures of Great Significance",
+    "Matrix Snake",
+    "This Must Be The (Facebook Market) Place",
+    "Tin Man",
+    "Alice In Wonderland",
+    "Lightbulbs",
+    "Year of the Snake",
+    "Virtual Still Life",
+    "Stand and Radiate",
+    "Composite 3D",
+    "Scary Guy",
+    "Atlas",
+    "Radio Printer",
+    "QSL Plates",
+    "The Electro-Library",
+    "Mistaken Point",
+    "The Oracle of Pieces",
+    "Grate Index",
+    "Poor Theory",
+    "Space Dust",
+    "Trash Ceramics",
+    "Hull Library",
+    "Everything Must Go",
+    "Where Your Eyes Don't Go",
+    "Human Resources",
+    "Random Access",
+    "Active Partition",
+    "Type Elements",
+    "Pipeface",
+    "Spectacles",
+    "The Stony Brook Press",
+    "Higher Ground",
+    "Additional Editions",
+    "Trails of Being",
+    "Photo Survey",
+    "Junk",
+    "Plastic Soul"
+  ]
+}

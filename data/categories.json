@@ -1,0 +1,14 @@
+{
+  "order": [
+    "Books",
+    "Print",
+    "3D",
+    "Type",
+    "Identity",
+    "Screen",
+    "Illustration"
+  ],
+  "rename": {
+    "Publication": "Print"
+  }
+}

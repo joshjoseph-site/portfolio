@@ -1,0 +1,27 @@
+# Addresses from the old Cargo site (crawl of 2026-12-22, pages that answered 200 OK).
+# sheet_to_json.py gives each matching project the same address on the new site,
+# and sends any address without a project to the homepage. One per line.
+https://joshjoseph.xyz/
+https://joshjoseph.xyz/about
+https://joshjoseph.xyz/matrix
+https://joshjoseph.xyz/oracle-of-pieces
+https://joshjoseph.xyz/the-mezzanine
+https://joshjoseph.xyz/the-stony-brook-press
+https://joshjoseph.xyz/grate-index
+https://joshjoseph.xyz/for-parts
+https://joshjoseph.xyz/static-cling
+https://joshjoseph.xyz/photo-survey
+https://joshjoseph.xyz/poor-theory
+https://joshjoseph.xyz/higher-ground
+https://joshjoseph.xyz/140-rocks
+https://joshjoseph.xyz/the-electro-library
+https://joshjoseph.xyz/corners
+https://joshjoseph.xyz/prints-and-illustrations
+https://joshjoseph.xyz/radio-printer
+https://joshjoseph.xyz/mistaken-point
+https://joshjoseph.xyz/nest
+https://joshjoseph.xyz/atlas
+https://joshjoseph.xyz/particular
+https://joshjoseph.xyz/homepage-image-index
+https://joshjoseph.xyz/qsl-plates
+https://joshjoseph.xyz/strikethrough

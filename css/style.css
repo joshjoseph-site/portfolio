@@ -1,0 +1,792 @@
+/* ------------------------------------------------------------------
+   Josh Joseph — portfolio
+   All sizes are in --u, one unit = 1px of the Figma frame
+   (desktop frame 1809px wide, mobile frame 540px wide), so the
+   layout scales with the window exactly like the designs.
+   ------------------------------------------------------------------ */
+
+:root {
+  --u: calc(100vw / 1809);
+  --font: "ABC Marfa";
+  --line: max(1px, calc(1 * var(--u)));
+  --ink: #000;
+  --paper: #fff;
+
+  /* type */
+  --size: calc(18 * var(--u));
+  --lead: 1;                       /* line spacing, 1 = the Figma design (setting) */
+  --lh-list: calc(24 * var(--lead) * var(--u));
+  --lh-text: calc(22 * var(--lead) * var(--u));
+
+  /* outer padding, 1 = the Figma design (setting) */
+  --pad: .8;
+
+  /* index geometry: the outer margin follows --pad, the columns keep their
+     distances from the Figma frame */
+  --x-cat: calc(33 * var(--pad) * var(--u));
+  --x-outer: calc(var(--x-cat) + 86 * var(--u));
+  --x-num: calc(var(--x-cat) + 122 * var(--u));
+  --x-inner: calc(var(--x-cat) + 176 * var(--u));
+  --x-title: calc(var(--x-cat) + 217 * var(--u));
+  --x-desc: calc(var(--x-cat) + 425 * var(--u));
+  --w-desc: calc((479 - 99 * var(--pad)) * var(--u));
+  --tick: calc(12 * var(--u));
+  /* positions inside a line of the index (main.js, metrics(), uses the same sums) */
+  --row: calc(30 * var(--lead) * var(--u));
+  --cap-shift: calc(12 * (var(--lead) - 1) * var(--u));
+  --cap-top: calc(5 * var(--u) + var(--cap-shift));     /* top of capitals */
+  --cap-mid: calc(11.5 * var(--u) + var(--cap-shift));  /* middle of capitals: where ticks sit */
+  --baseline: calc(18 * var(--u) + var(--cap-shift));
+
+  /* layout */
+  --left: calc(904 * var(--u));
+  --frame-top: calc((36 * var(--pad) + 5) * var(--u));                                  /* top corner = cap height of line 1 */
+  --frame-bottom: calc(var(--footer-h) + (18 + 16 * var(--pad)) * var(--u));             /* bottom corner, measured from the window bottom */
+  /* below the last line: its baseline sits as far from the window's bottom edge
+     as the top of the index does from the top edge (--frame-top) */
+  --foot-pad: calc((36 * var(--pad) + 11 - 11 * var(--lead)) * var(--u));
+  --footer-h: calc(1 * var(--u) + var(--lh-text) + var(--foot-pad));   /* closed: name line only */
+
+  /* image column */
+  --img-pad: calc(35 * var(--pad) * var(--u));      /* top margin, and gap to the number column */
+  --img-left: calc(46 * var(--pad) * var(--u));
+  --img-w: calc((882 - 122 * var(--pad)) * var(--u));
+  --img-gap: calc(22 * var(--u));      /* between pictures of one project */
+  --project-gap: calc(170 * var(--u)); /* between projects */
+  --img-bg: #000;                      /* image column colour (setting) */
+  --waiting: rgba(85, 85, 85, .35);    /* a picture's place while it loads */
+  --img-ink: #fff;                     /* text on it: flips to black on light colours */
+
+  /* checker scale */
+  --scale-w: calc(23 * var(--u));
+  --seg: calc(52.4 * var(--u));
+
+  /* motion */
+  --dur: 0ms;
+}
+
+body.motion-snap, body.is-loading { --dur: 0ms; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* read out and indexed, not shown */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the plain version of the page: only without JavaScript */
+.js .plain { display: none; }
+html:not(.js) :is(.index, .work, .footer, .home, .mnav) { display: none; }
+html:not(.js) body { background: var(--paper); font-size: 18px; line-height: 1.35; }
+html:not(.js) .sr-only { position: static; width: auto; height: auto; clip-path: none; margin: 0; font: inherit; }
+html:not(.js) .sr-only, .plain { max-width: 40em; padding: 24px 24px 0; }
+.plain h2 { margin: 1.5em 0 0; font: inherit; }
+.plain ul { margin: 0; padding: 0; list-style: none; }
+.plain img { display: block; width: 100%; height: auto; margin-top: 24px; }
+.plain a { color: inherit; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--img-bg);
+  color: var(--ink);
+  font-family: var(--font), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: var(--size);
+  line-height: var(--lh-text);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: left;
+  line-height: inherit;
+}
+
+p { margin: 0; }
+em { font-style: oblique 16deg; }   /* as far as each font's own slant goes */
+ol, ul { margin: 0; padding: 0; list-style: none; }
+
+/* ------------------------------------------------------------------
+   Left column: white panel with the bracketed index
+   ------------------------------------------------------------------ */
+
+.index {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--left);
+  background: var(--paper);
+  z-index: 1;
+}
+
+/* The bracket frame is fixed: its top corner sits at the cap height of the
+   first line, its bottom corner just above the footer. The list moves
+   behind it and is cut off hard at those two edges. */
+.index__frame {
+  position: absolute;
+  top: var(--frame-top);
+  bottom: var(--frame-bottom);
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.bracket {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--tick);
+  border-left: var(--line) solid currentColor;
+}
+.bracket--outer { left: var(--x-outer); }
+.bracket--inner { left: var(--x-inner); }
+.bracket::before, .bracket::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--line));
+  width: var(--tick);
+  height: var(--line);
+  background: currentColor;
+}
+.bracket::before { top: 0; }
+.bracket::after { bottom: 0; }
+
+/* clipping window: the bracket's span, plus room for ascenders/descenders */
+.index__viewport {
+  position: absolute;
+  top: calc(var(--frame-top) - 2 * var(--u));
+  bottom: calc(var(--frame-bottom) - 5 * var(--u));
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+
+.index__list {
+  position: relative;
+  top: calc(2 * var(--u) - var(--cap-top));
+}
+
+/* By-category layout: the top corners of the current category's bracket,
+   held at the top while its first rows have scrolled away (main.js) */
+.index__corner {
+  position: absolute;
+  left: 0; right: 0;
+  top: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+.index__corner[hidden] { display: none; }
+.index__corner span {
+  position: absolute;
+  top: calc(2 * var(--u) - var(--line));
+  width: var(--tick);
+  height: calc(2 * var(--u) + var(--line));
+  border-top: var(--line) solid currentColor;
+  border-left: var(--line) solid currentColor;
+  background: transparent;
+}
+.index__corner span::before {     /* masks the bracket line above the corner */
+  content: "";
+  position: absolute;
+  left: calc(-2 * var(--line));
+  bottom: 100%;
+  width: calc(3 * var(--line));
+  height: calc(4 * var(--u));
+  background: var(--paper);
+}
+.index__corner span:nth-child(1) { left: var(--x-outer); }
+.index__corner span:nth-child(2) { left: var(--x-inner); }
+
+/* category of the top row, pinned to the top of the bracket (set by main.js) */
+.index__sticky {
+  position: absolute;
+  left: var(--x-cat);
+  top: calc(2 * var(--u) - var(--cap-top));
+  line-height: var(--lh-list);
+  z-index: 1;
+  will-change: transform;
+}
+
+/* Each row is placed (transform) and cut to its current height (clip-path) by
+   main.js on every scroll frame, so the index moves at the speed of the scroll,
+   by movement alone, without the page being laid out again. */
+.row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--row);
+  line-height: var(--lh-list);
+  will-change: transform, clip-path;
+}
+
+.row__cat { position: absolute; left: var(--x-cat); top: 0; }
+.row__num { position: absolute; left: var(--x-num); top: 0; font-variant-numeric: tabular-nums; }
+
+/* ticks travel with their rows; the first and last rows are marked by the frame's corners */
+.row__outer, .row__inner {
+  position: absolute;
+  top: var(--cap-mid);
+  width: var(--tick);
+  height: var(--line);
+  background: currentColor;
+  pointer-events: none;
+}
+.row__outer { left: var(--x-outer); }
+.row__inner { left: var(--x-inner); }
+.row__outer:not(.has-tick),
+.row.is-first .row__outer, .row.is-first .row__inner,
+.row.is-last .row__outer, .row.is-last .row__inner { display: none; }
+.row.tick-off .row__outer, .row.tick-off .row__inner { visibility: hidden; }
+
+
+/* ---- split layout: each category gets its own pair of brackets,
+   with a blank line between categories. The brackets travel with the list. */
+body.index-split .index__frame { display: none; }
+
+body.index-split .row .row__outer,
+body.index-split .row .row__inner {
+  display: block;
+  visibility: visible;
+  top: 0;
+  height: 100%;
+  background: none;
+  border-left: var(--line) solid currentColor;
+}
+body.index-split .row__outer::before, body.index-split .row__inner::before,
+body.index-split .row__outer::after, body.index-split .row__inner::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--line));
+  width: var(--tick);
+  height: var(--line);
+  background: currentColor;
+  display: none;
+}
+body.index-split .row__inner::after { display: block; top: calc(var(--cap-mid) - 0px); }  /* row tick */
+body.index-split .row.g-first .row__outer,
+body.index-split .row.g-first .row__inner { top: var(--cap-top); height: calc(100% - var(--cap-top)); }
+body.index-split .row.g-first .row__outer::before,
+body.index-split .row.g-first .row__inner::before { display: block; top: 0; }      /* top corner */
+body.index-split .row.g-first .row__inner::after { display: none; }
+body.index-split .row.g-last .row__outer,
+body.index-split .row.g-last .row__inner { height: var(--baseline); }
+body.index-split .row.g-first.g-last .row__outer,
+body.index-split .row.g-first.g-last .row__inner { height: calc(var(--baseline) - var(--cap-top)); }
+
+/* a folded category: its label alone, until it opens */
+.row.is-summary .row__num, .row.is-summary .row__main, .row.is-summary .row__desc,
+body.index-split .row.is-summary .row__outer, body.index-split .row.is-summary .row__inner { visibility: hidden; }
+button.row__cat:hover, .index__sticky:hover { text-decoration: underline; text-decoration-thickness: var(--line); text-underline-offset: .18em; }
+body.index-split .row.g-last .row__outer::after,
+body.index-split .row.g-last .row__inner::after { display: block; top: auto; bottom: 0; }  /* bottom corner */
+
+.row__main {
+  position: absolute;
+  left: var(--x-title);
+  top: 0;
+  width: calc(var(--x-desc) - var(--x-title) - 20 * var(--u));
+}
+
+.row__h { margin: 0; font: inherit; }
+.row__title {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  width: max-content;
+}
+.row__title:hover { text-decoration: underline; text-decoration-thickness: var(--line); text-underline-offset: .18em; }
+
+.row__details {
+  margin-top: var(--lh-list);   /* one empty line under the title */
+  line-height: var(--lh-list);
+}
+/* a line that wraps is indented from its second line on, so it reads as one item */
+.row__details > div, .project__details > div { padding-left: .8em; text-indent: -.8em; }
+
+.row__desc {
+  position: absolute;
+  left: var(--x-desc);
+  top: calc(var(--lead) * var(--u));   /* same baseline as the title */
+  width: var(--w-desc);
+  line-height: var(--lh-text);
+  clip-path: inset(0 0 100% 0);   /* uncovered as the row opens (main.js) */
+}
+.row__desc p + p { margin-top: var(--lh-text); }
+.row__desc a, .project__desc a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: var(--line); }
+
+.row.is-active .row__title,
+.row.is-measuring .row__title { white-space: normal; width: auto; }
+
+/* ------------------------------------------------------------------
+   Right column: continuous image scroll
+   ------------------------------------------------------------------ */
+
+.work {
+  margin-left: var(--left);
+  padding-top: var(--img-pad);
+  min-height: 100vh;
+  background: var(--img-bg);
+  color: var(--img-ink);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: var(--img-w) var(--scale-w);
+  column-gap: var(--img-pad);
+  padding-left: var(--img-left);
+  padding-bottom: var(--project-gap);
+}
+
+.project__head, .project__info, .cat-sticky { display: none; }  /* mobile only */
+
+.project__media {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--img-gap);
+}
+
+.project__media figure { margin: 0; }
+
+/* One picture in its box (js/picture.js). The box has its shape before the picture
+   loads (--ar, from projects.json), and shows it only once it is unpacked and ready
+   to draw, so a big file never holds up the scroll. */
+.pic {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ar, 1.5);
+  width: 100%;   /* every picture fills the column, however tall it gets */
+  overflow: hidden;
+  background: var(--waiting);
+}
+.pic > img, .pic > video, .pic > canvas { position: absolute; display: block; max-width: none; visibility: hidden; }
+.pic.is-ready { background: var(--edge, transparent); }
+/* setting: Image loading, Fade in. main.js moves --show from 0 to 1 for a picture that
+   arrives while its place is on screen; the others have it at 1 already. It rests just above 0 so that the browser draws the picture beforehand. */
+.pic-fade .project__media .pic { background: rgba(85, 85, 85, calc(.35 * (1 - var(--show, 0)))); }   /* --waiting */
+.pic-fade .project__media .pic > * { opacity: max(.004, var(--show, 0)); }
+.pic-fade .project__media .pic::before { content: ""; position: absolute; inset: 0; background: var(--edge, transparent); opacity: var(--show, 0); }
+.pic.is-ready > img, .pic.is-ready > video, .pic.is-ready > canvas { visibility: inherit; }
+
+.scale {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  position: sticky;
+  top: var(--img-pad);
+  width: var(--scale-w);
+  height: calc(var(--seg) * 5);
+  outline: var(--line) solid var(--img-ink);
+  background-color: var(--paper);
+  background-image: conic-gradient(var(--paper) 25%, var(--ink) 0 50%, var(--paper) 0 75%, var(--ink) 0);
+  background-size: 100% calc(var(--seg) * 2);
+}
+
+/* scale marker setting: off (default) / checker / project number */
+.scale__num { display: none; }
+body.scale-off .scale { visibility: hidden; }
+body.scale-number .scale {
+  background: none;
+  outline: 0;
+  height: auto;
+  width: auto;
+  color: var(--img-ink);
+  line-height: var(--lh-list);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+body.scale-number .scale__num { display: block; }
+
+/* carousel: pictures stacked in one frame, the current one shown.
+   Its letters (A B C …) sit in the number column beside it. */
+.carousel-wrap { position: relative; }
+.carousel__letters {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% + var(--img-pad));
+  line-height: var(--lh-list);
+}
+.carousel__letters ol {
+  position: sticky;
+  top: calc(var(--img-pad) + 2 * var(--lh-list));   /* stays clear of the project number above */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* a carousel at the top of a project starts its letters below the number */
+.project__media > .carousel-wrap:first-child .carousel__letters { top: calc(2 * var(--lh-list)); }
+.carousel__letters button { color: var(--img-ink); opacity: .32; padding: 0 2px; }
+.carousel__letters button[aria-current="true"] { opacity: 1; }
+.carousel__letters button:hover { opacity: 1; }
+
+.carousel {
+  position: relative;
+  aspect-ratio: var(--ar, 1.4);
+  width: 100%;
+  margin: 0 auto;
+  cursor: e-resize;
+}
+.carousel.is-left { cursor: w-resize; }
+.carousel__frame {   /* its width is set in main.js: all pictures share one height */
+  position: absolute;
+  top: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  visibility: hidden;
+}
+.carousel__frame.is-current { visibility: visible; }
+
+@media (min-width: 821px) {
+  /* room for the last project to reach the top of the window */
+  .cat-group:last-child .project:last-child { min-height: 100vh; }
+}
+
+/* ------------------------------------------------------------------
+   Footer: name + navigation, with the About section below them.
+   Closed, the whole block is pushed down until only the first line shows;
+   main.js slides it up, and shortens the bracket by the same amount.
+   ------------------------------------------------------------------ */
+
+.footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: var(--left);
+  padding-top: calc(1 * var(--u) + var(--lh-text));
+  padding-bottom: var(--foot-pad);
+  z-index: 2;
+  background: var(--paper);
+  line-height: var(--lh-text);
+  transform: translateY(calc(100% - var(--footer-h)));
+}
+.footer.is-open { transform: none; }
+/* white strip up to the bracket's bottom corner: covers index rows below it */
+.footer::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: calc(100% - 1px);   /* overlaps, so no hairline shows between the two */
+  height: calc((13 + 16 * var(--pad)) * var(--u) + 1px);
+  background: var(--paper);
+}
+
+.footer__name, .footer__nav {
+  position: absolute;
+  top: calc(1 * var(--u));
+}
+.footer__name { left: var(--x-cat); }
+.footer__nav { left: var(--x-desc); }
+@media (hover: hover) {
+  .footer__name:hover, .about a:hover {
+    text-decoration: underline; text-decoration-thickness: var(--line); text-underline-offset: .18em;
+  }
+}
+
+/* Home  Index  About: the place you're in is dark, the others light */
+.nav a { color: inherit; text-decoration: none; }
+.nav { display: flex; gap: calc(11 * var(--u)); white-space: nowrap; }
+.nav :is(button, a) { position: relative; opacity: var(--nav-dim, .2); }
+.home__nav { --nav-dim: var(--img-dim, .35); }   /* light on black needs a little more to look the same */
+.nav :is(button, a)[aria-current="true"] { opacity: 1; }
+.nav :is(button, a):not([aria-current="true"]):focus-visible { opacity: .7; }
+.nav :is(button, a)::after { content: ""; position: absolute; inset: calc(-10 * var(--u)) calc(-5 * var(--u)); }   /* easier to hit */
+@media (hover: hover) { .nav :is(button, a):not([aria-current="true"]):hover { opacity: .7; } }
+.footer:not(.is-shown) .about { visibility: hidden; }
+
+.about {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--x-desc) - var(--x-cat)) calc(324 * var(--u));
+  grid-template-rows: auto 1fr;
+  margin-left: var(--x-cat);
+  /* on a short window the text scrolls inside the section, so the bracket keeps some room */
+  max-height: calc(100vh - var(--footer-h) - 230 * var(--u));
+  overflow-y: auto;
+}
+.about__photo {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;   /* three quick taps, without the phone zooming */
+  grid-column: 1; grid-row: 1;
+  display: block;
+  width: calc(149 * var(--u));
+  height: auto;
+  margin-top: calc(29 * var(--u));
+}
+.about__bio { grid-column: 2; grid-row: 1 / span 2; margin-top: calc(37.5 * var(--u)); }
+.about__links { grid-column: 1; grid-row: 2; align-self: end; padding-top: var(--lh-text); }
+.about p + p { margin-top: var(--lh-text); }
+.about a { color: inherit; text-decoration: none; }
+.about__meta { opacity: .5; }
+
+body.is-loading .index, body.is-loading .work { opacity: 0; }
+.index, .work { transition: opacity .3s ease; }
+
+:focus-visible { outline: 1px dashed currentColor; outline-offset: 3px; }
+
+/* ------------------------------------------------------------------
+   Mobile: one continuous single column (540px Figma frame)
+   ------------------------------------------------------------------ */
+
+@media (max-width: 820px) {
+  :root {
+    --u: calc(100vw / 540);
+    --seg: calc(52.8 * var(--u));
+    --scale-h: calc(23 * var(--u));
+    --m-pad: calc(18 * var(--u));    /* outer margin of all text; pictures keep their own, wider one */
+    --m-img: calc(45 * var(--u));    /* which leaves the carousel letters room in line with the numbers */
+    --m-top: calc(var(--m-pad) - var(--cap-top));   /* so the capitals start as far from the top as from the side */
+    --bar: calc(var(--m-top) + 41 * var(--u));      /* pinned line with name + navigation; the project header sits under it */
+  }
+
+  body { color: var(--img-ink); }
+
+  .index { display: none; }
+
+  .work { margin-left: 0; padding-top: var(--bar); }
+
+  .project {
+    display: block;
+    padding: 0 0 calc(49 * var(--u));
+  }
+
+  .project__head {
+    display: flex;
+    position: sticky;
+    top: var(--bar);
+    box-shadow: 0 -1px 0 var(--img-bg);   /* so no sliver of picture shows between it and the bar */
+    z-index: 3;
+    background: var(--img-bg);
+    padding: 0 var(--m-pad) calc(14 * var(--u));
+    line-height: var(--lh-list);
+  }
+  .project__num { width: calc(46 * var(--u)); flex: none; font-variant-numeric: tabular-nums; }
+  .project__title { flex: 1; padding-right: 4em; }
+  .project__title button { width: 100%; }   /* the whole line opens the index */
+
+  /* One category label per category, top right. It sticks while its
+     projects scroll by and leaves when the next category's group arrives. */
+  .cat-sticky {
+    display: block;
+    position: sticky;
+    top: var(--bar);
+    height: var(--lh-list);          /* down to the bottom of the label line */
+    z-index: 4;
+    text-align: right;
+    line-height: var(--lh-list);
+    pointer-events: none;
+  }
+  .cat-sticky + .project { margin-top: calc(-1 * var(--lh-list)); }  /* label takes no space */
+  .cat-sticky button {
+    position: absolute;
+    right: var(--m-pad);
+    top: 0;
+    pointer-events: auto;
+  }
+
+  .project__info {
+    display: block;
+    position: relative;
+    margin: calc(-4 * var(--u)) var(--m-pad) 0 calc(var(--m-pad) + 2 * var(--u));
+    padding: calc(6 * var(--u)) 0 calc(4 * var(--u)) calc(44 * var(--u));
+    border-left: var(--line) solid currentColor;
+  }
+  .project__info::before, .project__info::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: var(--tick);
+    height: var(--line);
+    background: currentColor;
+  }
+  .project__info::before { top: 0; }
+  .project__info::after { bottom: 0; }
+
+  .project__details { line-height: var(--lh-list); }
+  .project__desc { margin-top: calc(34 * var(--u)); line-height: var(--lh-text); }
+  .project__desc p + p { margin-top: var(--lh-text); }
+
+  .scale {
+    position: sticky;
+    top: calc(var(--bar) + 60 * var(--u));
+    z-index: 2;
+    margin: calc(54 * var(--u)) 0 calc(29 * var(--u)) calc(var(--m-pad) + 2 * var(--u));
+    width: calc(var(--seg) * 5);
+    height: var(--scale-h);
+    background-size: calc(var(--seg) * 2) 100%;
+  }
+
+  .project__media {
+    gap: calc(49 * var(--u));
+    padding: 0 var(--m-img);
+  }
+
+  /* the number is already in the header above, so pictures carry none here */
+  body.scale-number .scale, body.scale-off .scale { display: none; }
+  body.scale-number .project__info, body.scale-off .project__info { margin-bottom: calc(54 * var(--u)); }
+
+  /* name + navigation: one line pinned at the very top, over both the projects and the
+     index. About opens underneath it. */
+  .footer, .footer.is-open {
+    top: 0;
+    bottom: auto;
+    width: 100%;
+    padding: var(--bar) 0 0;
+    z-index: 61;
+    transform: none;
+    background: var(--img-bg);
+    color: var(--img-ink);
+  }
+  .footer__nav { --nav-dim: var(--img-dim, .35); }
+  body.mnav-open .footer { background: #000; color: #fff; --img-dim: .35; }
+  .footer::before { display: none; }
+  .footer__name, .footer__nav { top: var(--m-top); line-height: var(--lh-list); }
+  .footer__name { left: var(--m-pad); }
+  .footer__nav { left: auto; right: var(--m-pad); }
+
+  /* one column */
+  .about {
+    display: flow-root;
+    height: 0;
+    margin: 0;
+    padding: 0 var(--m-pad);
+    max-height: calc(100vh - var(--bar));
+    max-height: calc(100dvh - var(--bar));
+  }
+  .footer.is-open .about { height: auto; }
+  .about__photo { margin-top: calc(14 * var(--u)); }
+  .about__bio, .about__links { margin-top: var(--lh-text); padding-top: 0; }
+  .about__links { margin-bottom: var(--m-pad); }
+
+  /* letters sit in the left margin beside the carousel, in line with the project numbers */
+  .carousel__letters,
+  .project__media > .carousel-wrap:first-child .carousel__letters { left: calc(var(--m-pad) - var(--m-img)); right: auto; top: 0; }
+  .carousel__letters button { padding: 0; }
+  .carousel__letters ol { top: calc(var(--bar) + 93 * var(--u)); }
+
+  .project__num { color: inherit; }
+  /* number and title open the index together, so they underline together */
+  .project__head:has(button:hover) button, .project__head:has(button:focus-visible) button { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: var(--line); }
+
+  body.mnav-open { overflow: hidden; }
+  .mnav {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: calc(var(--bar) + var(--about-now, 0px)) 0 0;   /* pushed down while About opens */
+    z-index: 60;
+    background: #000;
+    color: #fff;
+    /* columns: the desktop index's proportions, as wide as the longest title allows */
+    --m-cat: var(--m-pad);
+    --m-outer: calc(var(--m-pad) + 82 * var(--u));
+    --m-num: calc(var(--m-pad) + 114 * var(--u));
+    --m-inner: calc(var(--m-pad) + 164 * var(--u));
+    --m-title: calc(var(--m-pad) + 199 * var(--u));
+  }
+  .mnav[hidden] { display: none; }
+  .mnav__close { flex: none; align-self: flex-end; margin-right: var(--m-pad); line-height: var(--lh-list); }
+  .mnav__list {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin-top: calc(14 * var(--u));
+    padding-bottom: var(--m-pad);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .mrow { position: relative; height: var(--row); line-height: var(--lh-list); }
+  .mrow__cat { position: absolute; left: var(--m-cat); }
+  .mrow__num { position: absolute; left: var(--m-num); font-variant-numeric: tabular-nums; }
+  .mrow__title {
+    color: inherit; text-decoration: none;
+    position: absolute; left: var(--m-title); right: calc(10 * var(--u));
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mrow { cursor: pointer; }
+  .mrow.is-current .mrow__num, .mrow.is-current .mrow__title,
+  .mrow:active .mrow__num, .mrow:active .mrow__title { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: var(--line); }
+  /* brackets: each row draws its stretch of line, as in the desktop index */
+  .mrow__outer, .mrow__inner {
+    position: absolute; top: 0; height: 100%; width: var(--tick);
+    border-left: var(--line) solid currentColor;
+  }
+  .mrow__outer { left: var(--m-outer); }
+  .mrow__inner { left: var(--m-inner); }
+  .mrow__outer::after, .mrow__inner::after {
+    content: ""; position: absolute; left: 0; top: var(--cap-mid);
+    width: var(--tick); height: var(--line); background: currentColor;
+  }
+  .mrow:not(.has-tick) .mrow__outer::after { display: none; }
+  .mrow.is-first .mrow__outer, .mrow.is-first .mrow__inner { top: var(--cap-top); height: calc(100% - var(--cap-top)); }
+  .mrow.is-first .mrow__outer::after, .mrow.is-first .mrow__inner::after { top: 0; }
+  .mrow.is-last .mrow__outer, .mrow.is-last .mrow__inner { height: var(--baseline); }
+  .mrow.is-last .mrow__outer::after, .mrow.is-last .mrow__inner::after { display: block; top: auto; bottom: 0; }
+}
+
+/* phone index pop-up (only reachable on the phone layout) */
+@media (min-width: 821px) { .mnav { display: none !important; } }
+
+/* ------------------------------------------------------------------
+   Homepage. Desktop: js/home.js moves everything here with one number.
+   Phones: the first screen of the page, above the projects.
+   ------------------------------------------------------------------ */
+
+@media (max-width: 820px) {
+  .home {
+    display: block;
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    padding: var(--bar) var(--m-img);   /* the picture sits in the middle of the screen */
+    background: var(--img-bg);
+    color: var(--img-ink);
+    --home-h: calc(100svh - 2 * var(--bar));
+  }
+  body.is-loading .home { opacity: 0; }
+  .home__name, .home__nav { display: none; }   /* the pinned line shows them */
+  .home__picture { display: flex; align-items: center; justify-content: center; height: 100%; }
+  .home__picture .pic { width: min(100%, calc(var(--home-h) * var(--ar, 1.5))); }
+
+  /* the page rests on the homepage or the projects, never between; the projects are
+     taller than the screen, so they scroll freely */
+  html.home-snap { scroll-snap-type: y mandatory; }
+  .home, .work { scroll-snap-align: start; scroll-snap-stop: always; }
+}
+
+@media (min-width: 821px) {
+  .home { display: none; }
+  html { overscroll-behavior-y: none; }   /* no bounce where the index meets the homepage */
+  html.home-lock { overflow: hidden; }
+  body.at-home .home { display: block; position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; color: var(--img-ink); }
+
+  /* until the move starts, the index view waits outside the window */
+  body.at-home .work { transform: translateY(110vh); will-change: transform; }
+  body.at-home .index { transform: translateX(-100%); will-change: transform; }
+  body.at-home .footer { clip-path: inset(0 100% 0 0); }
+
+  .home__picture { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+  body.home-rest .home__picture { will-change: auto; }
+  .home__picture .pic { height: 100%; aspect-ratio: auto; }
+
+  /* the same places as the footer's name and navigation, which take over as the white arrives */
+  .home__name, .home__nav { position: absolute; bottom: var(--foot-pad); line-height: var(--lh-text); white-space: nowrap; }
+  .home__name { left: var(--x-cat); }
+  .home__nav { left: var(--x-desc); pointer-events: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}

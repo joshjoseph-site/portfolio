@@ -1,0 +1,10 @@
+/* Typefaces. Files live in /fonts — add a new @font-face here
+   and an entry in js/fonts.js to put another one in the rotation. */
+
+@font-face {
+  font-family: "ABC Marfa";
+  src: url("../fonts/ABCMarfaSuperfamilyVariableTrial.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: oblique 0deg 16deg;   /* the font has its own slant, used for italics */
+  font-display: swap;
+}
