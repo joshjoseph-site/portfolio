@@ -301,6 +301,17 @@
     wrap.appendChild(fig);
     wrap.appendChild(nav);
 
+    // Only as many letters as fit beside the carousel: they are shown in clusters
+    // (A–F, G–L …), always the one with the current picture in it.
+    var cluster = 0;
+    function showCluster() {
+      var line = letters[cur].getBoundingClientRect().height, room = nav.clientHeight;
+      if (line && room) cluster = Math.max(1, Math.floor(room / line + .02));
+      if (!cluster) return;
+      var first = Math.floor(cur / cluster) * cluster;
+      letters.forEach(function (b, k) { b.parentNode.hidden = k < first || k >= first + cluster; });
+    }
+
     var cur = 0, timer = null, visible = false;
     function show(k) {
       frames[cur].classList.remove("is-current");
@@ -309,6 +320,8 @@
       cur = (k + frames.length) % frames.length;
       frames[cur].classList.add("is-current");
       letters[cur].setAttribute("aria-current", "true");
+      if (cluster) letters[cur].parentNode.hidden = false;
+      showCluster();
       var m = frames[cur].media;
       if (m.tagName === "VIDEO" && !m.dataset.src) m.play().catch(function () {});
     }
@@ -325,6 +338,7 @@
       var r = fig.getBoundingClientRect();
       fig.classList.toggle("is-left", e.clientX < r.left + r.width / 2);
     });
+    if (window.ResizeObserver) new ResizeObserver(showCluster).observe(nav);
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; run(); }).observe(fig);
     return wrap;
   }
@@ -837,7 +851,7 @@
   // then follows the project on screen. The pages for these addresses are
   // written by tools/sheet_to_json.py.
 
-  var addrTimer = null, shownSlug = null, siteName = "", homeTitle = "";
+  var addrTimer = null, shownSlug = null, siteName = "";
 
   function requestAddress() {
     if (addrTimer) return;
@@ -860,7 +874,7 @@
     if (slug === shownSlug) return;
     shownSlug = slug;
     try { history.replaceState(null, "", ROOT_PATH + slug + location.search); } catch (e) {}
-    document.title = p ? p.title + " — " + siteName : homeTitle;
+    document.title = p ? p.title + " — " + siteName : siteName;
     $("#pageTitle").textContent = p ? p.title : siteName;
   }
 
@@ -1443,7 +1457,6 @@
   function start(data) {
     build(data);
     siteName = (data.site && data.site.name) || document.title;
-    homeTitle = data.site && data.site.homeTitle || siteName;
     if ($("#plain")) $("#plain").remove();
     buildMobileNav();
     setPadding(store.pad);
