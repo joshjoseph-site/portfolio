@@ -5,8 +5,8 @@
   "use strict";
   if (!document.querySelector(".index")) return;      // forwarding pages
 
-  var projects = [], state = {}, drafts = {}, looks = {}, cats = null, catsStart = "", orders = {}, now = null, dragged = null;
-  var OPEN = "jj-edit-open";
+  var projects = [], state = {}, drafts = {}, looks = {}, texts = {}, cats = null, catsStart = "", orders = {}, now = null, dragged = null;
+  var OPEN = "jj-edit-open", TEXT_OPEN = "jj-edit-text";
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -26,9 +26,9 @@
   var panel = el("div", "ed");
   panel.hidden = true;
   var head = el("div", "ed-head"), l1 = el("div", "ed-line"), l2 = el("div", "ed-line"), l3 = el("div", "ed-line");
-  var name = el("div", "ed-name"), addBtn = el("button", "", "New carousel"), undoBtn = el("button", "", "Undo last save"), setBtn = el("button", "", "Settings"), saveBtn = el("button", "ed-save", "Save");
+  var name = el("div", "ed-name"), addBtn = el("button", "", "New carousel"), rowBtn = el("button", "", "New row"), undoBtn = el("button", "", "Undo last save"), setBtn = el("button", "", "Settings"), saveBtn = el("button", "ed-save", "Save");
   var catBox = el("div", "ed-cats"), projBox = el("div", "ed-cats ed-projs"), projLabel = el("span", "ed-label"), note = el("div", "ed-note");
-  l1.append(name, setBtn, addBtn, undoBtn, saveBtn);
+  l1.append(name, setBtn, addBtn, rowBtn, undoBtn, saveBtn);
   l2.append(el("span", "ed-label", "Categories"), catBox);
   var l6 = el("div", "ed-line");
   l6.append(projLabel, projBox);
@@ -44,11 +44,31 @@
   linkBtn.setAttribute("aria-pressed", "false");
   var colours = ["white", "black"].map(function (c) { var b = el("button", "", c === "white" ? "White" : "Black"); b.dataset.colour = c; return b; });
   var l4 = el("div", "ed-line ed-pad"), l5 = el("div", "ed-line ed-pad");
-  l4.append(el("span", "ed-label", "Padding"));
+  var padLabel = el("span", "ed-label", "Padding");
+  // for a selected row: the space between its pictures, and the page's colour behind it
+  var l8 = el("div", "ed-line ed-pad"), space = el("input", "ed-range"), spaceAmount = el("span", "ed-amount"), clearBtn = el("button", "", "Background");
+  space.type = "range"; space.min = 0; space.max = 10; space.step = .25;
+  space.setAttribute("aria-label", "Space between the pictures of the row");
+  clearBtn.title = "No colour behind the row: the page shows through";
+  l8.append(el("span", "ed-label", "Row spacing"), space, spaceAmount);
+  l8.hidden = clearBtn.hidden = true;
+  l4.append(padLabel);
   ways.forEach(function (w) { l4.append(el("span", "ed-way", w.name), w.slider, w.amount); });
-  l5.append(count, linkBtn, colours[0], colours[1], resetBtn);
+  l5.append(count, linkBtn, clearBtn, colours[0], colours[1], resetBtn);
+  // the description, folded away until it's needed so the pictures keep their room
+  var l7 = el("div", "ed-line"), start = el("span", "ed-start"), textBtn = el("button", "", "Edit description");
+  var words = el("div", "ed-words"), text = el("textarea", "ed-text"), textBar = el("div", "ed-line ed-textbar");
+  var italicBtn = el("button", "", "Italic"), sheetBtn = el("button", "", "Use sheet text"), hint = el("span", "ed-hint");
+  text.id = "ed-text"; text.rows = 7; text.spellcheck = true;
+  text.setAttribute("aria-label", "Description");
+  italicBtn.title = "Italics for the selected words (⌘I)";
+  sheetBtn.title = "Go back to the description in the spreadsheet";
+  textBtn.setAttribute("aria-controls", "ed-text");
+  l7.append(el("span", "ed-label", "Description"), start, textBtn);
+  textBar.append(italicBtn, sheetBtn, hint);
+  words.append(text, textBar);
   l3.append(note);
-  head.append(l1, l2, l6, l4, l5, l3);
+  head.append(l1, l2, l6, l7, words, l8, l4, l5, l3);
   var main = el("div", "ed-main"), list = el("div", "ed-list");
   var bin = el("div", "ed-bin"), tray = el("div", "ed-list");
   bin.append(el("div", "ed-label", "Will be deleted when you save (moved to the hidden folder “.removed”)"), tray);
@@ -62,21 +82,36 @@
 
   // ---------------------------------------------------------------- data
 
-  // what one project looks like now: strings, or {name, items} for a carousel
+  // A group is a folder: a row if its name ends in "(row)", else a carousel
+  var ROW = /\s*\(row\)\s*$/i;
+  function isRow(n) { return ROW.test(n); }
+  function otherKind(n) {
+    var plain = bare(n).replace(ROW, "").trim();
+    return isRow(n) ? (plain && plain !== "pictures" ? plain : "carousel") : (plain && plain !== "carousel" ? plain : "pictures") + " (row)";
+  }
+
+  // a row's own settings, always written the same way; undefined if it has none
+  function clean(l) {
+    var gap = l && l.gap != null ? +l.gap : null, x = l && +l.padX || 0, y = l && +l.padY || 0, c = l && l.padColor || "";
+    return gap === null && !x && !y && !c ? undefined : { gap: gap, padX: x, padY: y, padColor: c };
+  }
+
+  // what one project looks like now: strings, or {name, items} for a carousel or row
   function original(p) {
     return p.images.map(function (m) {
-      if (m.type !== "carousel") return m.src;
+      if (!m.items) return m.src;
       var under = m.items[0].src.slice(state.folders[p.slug].length + 1);
-      return { name: under.split("/")[0], items: m.items.map(function (x) { return x.src; }) };
+      return { name: under.split("/")[0], items: m.items.map(function (x) { return x.src; }), look: m.type === "row" ? clean(m) : undefined };
     });
   }
   function read(box) {
     return Array.prototype.map.call(box.children, function (n) {
-      return n.classList.contains("ed-group") ? { name: n.dataset.name, items: read(n.querySelector(".ed-list")) } : n.dataset.src;
+      return n.classList.contains("ed-group") ? { name: n.dataset.name, items: read(n.querySelector(".ed-list")),
+        look: isRow(n.dataset.name) ? clean(n.look) : undefined, kept: { look: n.look, was: n.was } } : n.dataset.src;
     });
   }
   function entries(p) {
-    return p.images.reduce(function (all, m) { return all.concat(m.type === "carousel" ? m.items : [m]); }, []);
+    return p.images.reduce(function (all, m) { return all.concat(m.items || [m]); }, []);
   }
   function entry(src) { return entries(now).find(function (m) { return m.src === src; }) || {}; }
   // a picture's padding and whether it's on the homepage: as changed here, or as it is on the site
@@ -91,31 +126,39 @@
         (a.padX > 0 || a.padY > 0) && a.padColor !== (m.padColor || "white");
     });
   }
+  // a project's description as it is in the box: as changed here, or as it is on the site
+  function saved(p) { return (state.descriptions || {})[p.slug] || { text: "", sheet: "" }; }
+  function wording(p) { return p.slug in texts ? texts[p.slug] : saved(p).text; }
+  function lines(t) { return t.split("\n").map(function (x) { return x.trim(); }).filter(Boolean).join("\n"); }   // blank lines don't count
   function keep() { drafts[now.slug] = { items: read(list), removed: read(tray) }; }
   // titles of a category's projects, in the order they have on the site
   function titles(category) { return projects.filter(function (p) { return p.category === category; }).map(function (p) { return p.title; }); }
+  // `kept` is only for switching a group back to what it was, not a change in itself
+  function same(a, b) { function text(x) { return JSON.stringify(x, function (k, v) { return k === "kept" ? undefined : v; }); } return text(a) === text(b); }
   function changed() {
     var gone = 0;
     var list = projects.filter(function (p) {
       var d = drafts[p.slug];
       if (d) gone += d.removed.length;
       return lookChanged(p) || d && (d.removed.length ||
-        JSON.stringify(d.items.filter(function (x) { return typeof x === "string" || x.items.length; })) !== JSON.stringify(original(p)));
+        !same(d.items.filter(function (x) { return typeof x === "string" || x.items.length; }), original(p)));
     }).map(function (p) { return p.slug; });
     var moved = {}, any = false;
     Object.keys(orders).forEach(function (c) { if (orders[c].join("\n") !== titles(c).join("\n")) { moved[c] = orders[c]; any = true; } });
-    return { projects: list, gone: gone, cats: cats && JSON.stringify(cats) !== catsStart, order: any && moved };
+    var worded = projects.filter(function (p) { return p.slug in texts && lines(texts[p.slug]) !== lines(saved(p).text); });
+    return { projects: list, texts: worded, any: !!(list.length || worded.length || any || cats && JSON.stringify(cats) !== catsStart), gone: gone, cats: cats && JSON.stringify(cats) !== catsStart, order: any && moved };
   }
   function refresh() {
     var c = changed(), n = c.projects.length;
-    saveBtn.disabled = !(n || c.cats || c.order);
+    saveBtn.disabled = !c.any;
     undoBtn.disabled = !state.undo || !saveBtn.disabled;
     var what = [n && "pictures in " + n + (n > 1 ? " projects" : " project") + (c.gone ? " (" + c.gone + " to delete)" : ""),
+      c.texts.length && (c.texts.length > 3 ? "descriptions of " + c.texts.length + " projects" : "description of " + c.texts.map(function (p) { return p.title; }).join(", ")),
       c.cats && "category order", c.order && "project order in " + Object.keys(c.order).join(", ")].filter(Boolean);
     if (what.length) say("Not saved yet: " + what.join(", "));
     // running numbers, as the files will be named
     number(list);
-    list.querySelectorAll(".ed-list").forEach(number);
+    list.querySelectorAll(".ed-list").forEach(function (box) { number(box); });
     number(tray, true);
     bin.classList.toggle("has-items", tray.children.length > 0);
     drawPad();
@@ -169,11 +212,26 @@
     n.append(tag);
     return n;
   }
+  function setKind(n, name) {
+    var row = isRow(name);
+    n.dataset.name = name;
+    n.classList.toggle("is-row", row);
+    n.kindName.textContent = (row ? "Row: " : "Carousel: ") + bare(name).replace(ROW, "");
+    n.allBtn.hidden = !row;
+    n.kindName.title = row ? "Click for the row's spacing and padding" : "Click to select its pictures";
+    n.kindBtn.textContent = row ? "Make carousel" : "Make row";
+    n.kindBtn.title = row ? "Show these pictures one at a time" : "Show these pictures side by side";
+  }
   function group(g) {
     var n = el("div", "ed-group"), cap = el("div", "ed-cap"), box = el("div", "ed-list");
     n.draggable = true;
-    n.dataset.name = g.name;
-    cap.append(el("b"), "Carousel: " + bare(g.name), removeButton("Delete this carousel and its pictures"));
+    n.kindName = el("span");
+    n.kindBtn = el("button", "ed-switch");
+    n.allBtn = el("button", "ed-switch ed-all", "Select pictures");
+    n.look = g.look || g.kept && g.kept.look;
+    n.was = g.kept && g.kept.was;
+    cap.append(el("b"), n.kindName, removeButton("Delete this group and its pictures"), n.kindBtn, n.allBtn);
+    setKind(n, g.name);
     g.items.forEach(function (s) { box.append(tile(s)); });
     n.append(cap, box);
     return n;
@@ -190,12 +248,13 @@
     now = p;
     name.textContent = p.number + "  " + p.title;
     drawProjs();
+    drawText();
     list.textContent = tray.textContent = "";
-    selection = [];
+    selection = []; rowNow = null;
     bin.classList.remove("has-items");
     drawPad();
     var has = state.folders[p.slug] && !p.placeholderImages;
-    addBtn.disabled = !has;
+    addBtn.disabled = rowBtn.disabled = !has;
     if (!has) {
       list.append(el("div", "ed-note", state.folders[p.slug] ? "This project's folder has no pictures yet." : "No folder for this project yet. Add one named “" + p.title + "” inside “" + state.media + "”."));
       list.firstChild.style.gridColumn = "1 / -1";
@@ -208,7 +267,70 @@
     main.scrollTop = 0;
     refresh();
   }
-  function saveState() { var c = changed(); saveBtn.disabled = !(c.projects.length || c.cats || c.order); undoBtn.disabled = !state.undo || !saveBtn.disabled; }
+  function saveState() { saveBtn.disabled = !changed().any; undoBtn.disabled = !state.undo || !saveBtn.disabled; }
+
+  // ---------------------------------------------------------------- description
+
+  function drawText() {
+    var open = sessionStorage.getItem(TEXT_OPEN) === "1";
+    if (document.activeElement === text) text.blur();       // another project now: don't type on into it
+    text.value = wording(now);
+    text.scrollTop = 0;
+    words.hidden = !open;
+    textBtn.textContent = open ? "Close description" : "Edit description";
+    textBtn.setAttribute("aria-expanded", String(open));
+    textState();
+  }
+  function textState() {
+    var s = saved(now), own = lines(text.value) === lines(s.sheet);
+    start.textContent = words.hidden ? lines(text.value).split("\n")[0] || "None" : "";
+    sheetBtn.disabled = own;
+    hint.textContent = "*Stars* make italics. Blank line = new paragraph." +
+      (own ? "" : s.sheetIsNewer ? " The sheet has a newer text than the one replaced here." : " Differs from the sheet.");
+  }
+  function typed() {
+    texts[now.slug] = text.value;
+    textState();
+    say("");
+    refresh();
+  }
+  // as if typed, so that ⌘Z in the box still works
+  function put(from, to, what) {
+    text.focus();
+    text.setSelectionRange(from, to);
+    if (!(what ? document.execCommand("insertText", false, what) : document.execCommand("delete"))) { text.setRangeText(what, from, to, "end"); typed(); }
+  }
+  function star(t, i) { return t[i] === "*" && !/(^|[^\\])(\\\\)*\\$/.test(t.slice(0, i)); }     // one that isn't written \*
+  function italic() {
+    var t = text.value, a = text.selectionStart, b = text.selectionEnd;
+    while (a < b && /\s/.test(t[a])) a++;
+    while (b > a && /\s/.test(t[b - 1])) b--;
+    if (a === b) { say("Select the words to put in italics first."); text.focus(); return; }
+    // the words between an existing pair of stars: take the stars along
+    var before = 0;
+    for (var i = t.lastIndexOf("\n", a - 1) + 1; i < a; i++) if (star(t, i)) before++;
+    if (before % 2 && star(t, a - 1) && star(t, b)) { a--; b++; }
+    var part = t.slice(a, b), bareText = Array.prototype.filter.call(part, function (ch, i) { return !star(t, a + i); }).join("");
+    var off = star(t, a) && star(t, b - 1) && b - a > 1 && bareText.length === part.length - 2;
+    // each paragraph gets its own pair
+    var out = off ? bareText : bareText.split("\n").map(function (x) { return x.replace(/^(\s*)(.*?)(\s*)$/, function (m, l, w, r) { return w ? l + "*" + w + "*" + r : m; }); }).join("\n");
+    put(a, b, out);
+    text.setSelectionRange(a, a + out.length);
+  }
+  text.addEventListener("input", typed);
+  text.addEventListener("keydown", function (e) {
+    e.stopPropagation();                 // the site's own keys (arrows, space, Escape) rest while typing
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "i") { e.preventDefault(); italic(); }
+    else if (e.key === "Escape" && !e.isComposing) text.blur();
+  });
+  italicBtn.addEventListener("mousedown", function (e) { e.preventDefault(); });      // keeps the selection
+  italicBtn.addEventListener("click", italic);
+  sheetBtn.addEventListener("click", function () { put(0, text.value.length, saved(now).sheet); });
+  textBtn.addEventListener("click", function () {
+    sessionStorage.setItem(TEXT_OPEN, words.hidden ? "1" : "0");
+    drawText();
+    if (!words.hidden) { text.focus({ preventScroll: true }); text.setSelectionRange(0, 0); }
+  });
 
   function drawCats() {
     catBox.textContent = "";
@@ -274,10 +396,29 @@
 
   // ---------------------------------------------------------------- select, padding, delete
 
-  var selection = [];      // tiles
-  function select(tiles) { selection = tiles; drawPad(); }
+  var selection = [], rowNow = null;      // tiles, or one whole row
+  function select(tiles, row) { selection = tiles; rowNow = row || null; drawPad(); }
+  function rowLook(n) { return clean(n.look) || { gap: null, padX: 0, padY: 0, padColor: "" }; }
+  // the page's space between pictures, in percent of the column
+  function pageGap() {
+    var s = getComputedStyle(document.querySelector(".project__media")), w = parseFloat(s.width);
+    return w ? parseFloat(s.rowGap) / w * 100 : 3;
+  }
+  function setRow(change) {
+    var l = rowLook(rowNow);
+    Object.keys(change).forEach(function (k) { l[k] = change[k]; });
+    rowNow.look = clean(l);
+    keep(); say(""); refresh();
+  }
   function drawPad() {
     selection = selection.filter(function (n) { return n.isConnected; });
+    if (rowNow && !(rowNow.isConnected && isRow(rowNow.dataset.name))) rowNow = null;
+    panel.querySelectorAll(".ed-group").forEach(function (n) { n.classList.toggle("is-selected", n === rowNow); });
+    l8.hidden = clearBtn.hidden = !rowNow;
+    padLabel.textContent = rowNow ? "Row padding" : "Padding";
+    ways.forEach(function (w) { w.slider.min = rowNow ? 0 : -20; w.slider.max = rowNow ? 20 : 30; });
+    if (rowNow) { drawRow(); return; }
+    clearBtn.setAttribute("aria-pressed", "false");
     panel.querySelectorAll(".ed-item").forEach(function (n) {
       var on = selection.indexOf(n) >= 0, m = n.box.media;
       n.classList.toggle("is-selected", on);
@@ -303,6 +444,43 @@
       if (preview.box.media.tagName === "VIDEO") preview.box.media.play().catch(function () {});
     } else preview.box.relook();
   }
+  // the same controls, for a whole row
+  function drawRow() {
+    var l = rowLook(rowNow), old = !state.rowLooks, own = l.gap !== null;
+    ways.forEach(function (w) {
+      w.slider.disabled = old;
+      if (+w.slider.value !== l[w.key]) w.slider.value = l[w.key];
+      w.amount.textContent = l[w.key] + "%";
+    });
+    space.disabled = old;
+    space.value = own ? l.gap : pageGap();
+    spaceAmount.textContent = own ? l.gap + "%" : "Default";
+    resetBtn.disabled = old || !rowNow.look;
+    count.textContent = old ? "Stop edit.py in Terminal and start it again to set a row's spacing" : "The whole row: " + bare(rowNow.dataset.name).replace(ROW, "");
+    [clearBtn].concat(colours).forEach(function (b) { b.disabled = old; b.setAttribute("aria-pressed", String((b.dataset.colour || "") === l.padColor)); });
+    var srcs = read(rowNow.querySelector(".ed-list")), key = "row\n" + srcs.join("\n");
+    preview.hidden = !srcs.length;
+    if (preview.src !== key) {
+      var fig = el("div", "picture-row"), frame = el("div", "ed-frame"), boxes = srcs.map(function (src) {
+        var m = entry(src), pic = media(src), box = Picture.box(pic, look(now, m));
+        box.fit(m.w && m.h ? m.w / m.h : 1.5).classList.add("is-ready");
+        if (!m.w) pic.addEventListener(pic.tagName === "VIDEO" ? "loadedmetadata" : "load", function () { box.fit((pic.naturalWidth || pic.videoWidth) / (pic.naturalHeight || pic.videoHeight)); fig.relook(); });
+        if (pic.tagName === "VIDEO") pic.play().catch(function () {});
+        return fig.appendChild(box);
+      });
+      fig.relook = function (l) {
+        fig.l = l || fig.l;
+        var shown = clean(fig.l) || {};
+        if (shown.gap == null) shown = { gap: pageGap(), padX: shown.padX, padY: shown.padY, padColor: shown.padColor };
+        frame.style.width = "min(100%, calc((38vh - 40px) * " + Picture.row(fig, boxes, shown) + "))";
+      };
+      preview.src = key;
+      preview.textContent = "";
+      frame.append(preview.box = fig);       // its percentages count from the frame, as from the column on the site
+      preview.append(frame);
+    }
+    preview.box.relook(l);
+  }
   function setLook(change, tiles) {
     var all = looks[now.slug] = looks[now.slug] || {};
     (tiles || selection).forEach(function (n) {
@@ -319,13 +497,15 @@
     w.slider.addEventListener("input", function () {
       var v = +w.slider.value, change = {};
       ways.forEach(function (x) { if (x === w || linked) change[x.key] = v; });
-      setLook(change);
+      if (rowNow) setRow(change); else setLook(change);
     });
   });
   var linked = false;
   linkBtn.addEventListener("click", function () { linked = !linked; linkBtn.setAttribute("aria-pressed", String(linked)); });
-  resetBtn.addEventListener("click", function () { setLook({ padX: 0, padY: 0 }); });
-  colours.forEach(function (b) { b.addEventListener("click", function () { setLook({ padColor: b.dataset.colour }); }); });
+  resetBtn.addEventListener("click", function () { if (rowNow) setRow({ gap: null, padX: 0, padY: 0, padColor: "" }); else setLook({ padX: 0, padY: 0 }); });
+  colours.forEach(function (b) { b.addEventListener("click", function () { (rowNow ? setRow : setLook)({ padColor: b.dataset.colour }); }); });
+  clearBtn.addEventListener("click", function () { setRow({ padColor: "" }); });
+  space.addEventListener("input", function () { setRow({ gap: +space.value }); });
 
   // the tick on one of several selected pictures counts for all of them
   main.addEventListener("change", function (e) {
@@ -344,6 +524,15 @@
   }
   main.addEventListener("click", function (e) {
     if (e.target.closest(".ed-tag")) return;
+    var sw = e.target.closest(".ed-switch");
+    if (sw && sw.classList.contains("ed-all")) { select(Array.prototype.slice.call(sw.closest(".ed-group").querySelectorAll(".ed-item"))); return; }
+    if (sw) {                             // switching back gives the old name again
+      var whole = sw.closest(".ed-group"), old = whole.dataset.name;
+      setKind(whole, whole.was || otherKind(old));
+      whole.was = old;
+      keep(); say(""); refresh();
+      return;
+    }
     var x = e.target.closest(".ed-x"), n = e.target.closest(".ed-item"), g = e.target.closest(".ed-group > .ed-cap");
     if (x) {
       if (n) remove(n);
@@ -358,7 +547,10 @@
     }
     if (n && n.parentNode === tray) return;
     var add = e.shiftKey || e.metaKey || e.ctrlKey;
+    // a row's title bar is for the row itself; with Shift or Cmd, for all of its pictures
+    if (g && !add && isRow(g.parentNode.dataset.name)) { select([], rowNow === g.parentNode ? null : g.parentNode); return; }
     var hit = n ? [n] : g ? Array.prototype.slice.call(g.parentNode.querySelectorAll(".ed-item")) : [];
+    if (add) rowNow = null;
     if (!add) { select(n && selection.length === 1 && selection[0] === n ? [] : hit); return; }
     var on = hit.every(function (t) { return selection.indexOf(t) >= 0; });
     var rest = selection.filter(function (t) { return hit.indexOf(t) < 0; });
@@ -368,12 +560,14 @@
 
   // ---------------------------------------------------------------- buttons
 
-  addBtn.addEventListener("click", function () {
-    var g = group({ name: "carousel", items: [] });
-    list.append(g);
-    keep();
-    refresh();
-    g.scrollIntoView({ block: "center" });
+  [[addBtn, "carousel"], [rowBtn, "pictures (row)"]].forEach(function (x) {
+    x[0].addEventListener("click", function () {
+      var g = group({ name: x[1], items: [] });
+      list.append(g);
+      keep();
+      refresh();
+      g.scrollIntoView({ block: "center" });
+    });
   });
 
   function send(what, data) {
@@ -384,7 +578,7 @@
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (r.error) throw new Error(r.error);
-        drafts = {}; looks = {}; orders = {}; cats = null;
+        drafts = {}; looks = {}; texts = {}; orders = {}; cats = null;
         sessionStorage.setItem(OPEN, (what === "save" ? "Saved" : "Undone") + (r.renamed || r.removed ? ": " : ".") +
           [r.renamed ? r.renamed + (r.renamed > 1 ? " files" : " file") + (what === "save" ? " renamed" : " put back") : "", r.removed ? r.removed + " deleted (moved to " + state.media + "/.removed)" : ""].filter(Boolean).join(", "));
         location.href = "/" + slug;      // the page again, with the new names
@@ -399,6 +593,7 @@
         entries(p).forEach(function (m) { l[m.src] = look(p, m); });
         return { slug: slug, items: d.items, removed: d.removed, looks: l };
       }),
+      descriptions: c.texts.map(function (p) { return { slug: p.slug, text: texts[p.slug] }; }),
       categories: c.cats ? cats : null,
       projectOrder: c.order || null
     });
@@ -409,7 +604,7 @@
     s.hidden = !s.hidden;
   });
   undoBtn.addEventListener("click", function () { send("undo"); });
-  window.addEventListener("beforeunload", function (e) { var c = changed(); if (c.projects.length || c.cats || c.order) e.preventDefault(); });
+  window.addEventListener("beforeunload", function (e) { if (changed().any) e.preventDefault(); });
 
   function open(message) {
     Promise.all([fetch("/data/projects.json").then(function (r) { return r.json(); }), fetch("/__edit/state").then(function (r) { return r.json(); })]).then(function (r) {

@@ -1,0 +1,35 @@
+{
+  "Active Partition": {
+    "text": [
+      "A hard drive is a case study in representation, a literal black box. The things it stores have no physical size, but the box does. Its materiality is evident: it is dense and cryptic, built not to be seen.",
+      "Atop a desk in a Massachusetts estate sale, the source of this book sat. Once I plugged it in, I was met with a barrage of unorganized personal detritus, a collection of over 3,000 images at once intimate, bizarre, unexpectedly beautiful. I read through a slew of Word documents that ranged from the mundane to the wrenchingly confessional.",
+      "In <em>Active Partition</em>, I reinhabit the space of the hard drive as a book that allows you to see its contents. It responds to the latency of digital information in the physical world, allowing the reader to pick up and rifle through a collection of files.",
+      "In picking through these unfamiliar pieces, the book draws a loose, tonal narrative. Sets of images rhyme, and subjects enter and exit, punctuated by letters derived from Word documents. Each file is accompanied by metadata, a trace of the metrics that define these files to the systems that held them.",
+      "The conceptual loop of the book is completed by the board on the back cover, which makes it a functional hard drive. Thus the book becomes a key to the file system and frees its material to be reconstructed."
+    ],
+    "sheet": [
+      "A hard drive is a case study in representation, a literal black box. The things it stores have no physical size, but the box does. Its materiality is evident: it is dense and cryptic, built not to be seen.",
+      "There’s also something sacred about a hard drive — an object that conceals and magically shrinks what it holds. It allows information to spring forth, or it can hold its secrets dormant for decades.",
+      "Atop a bedroom desk in a Massachusetts estate sale, the predecessor of this book sat. Once I bought the drive and plugged it in, I was met with a barrage of unorganized personal detritus, a collection of over 3,000 images at once intimate, bizarre, unexpectedly beautiful. I read through a slew of Word documents that ranged from the mundane to the wrenchingly confessional.",
+      "In Active Partition, I reinhabit the space of the hard drive as a book that allows you to see its contents. It responds to the latency of digital information in the physical world, allowing the reader to pick up and rifle through a collection of files.",
+      "In picking through these unfamiliar pieces, the book draws a loose, tonal narrative. Sets of images rhyme, and subjects enter and exit, punctuated by letters derived from Word documents. Each file is accompanied by metadata, a trace of its origin and the representational metrics that define these files to the systems that held them.",
+      "Turning a hard drive into a book throws the two methods of storage and retrieval into contrast. Both compress and enclose their contents in their own ways. Thumbing through the exposed edge of the book, it acts a bit like a file explorer. The conceptual loop of the book is completed by the board on the back cover, which makes it a functional hard drive. Thus the book becomes a key to the file system and frees its material to be reconstructed.",
+      "Through the book, I sought to unpack the mechanics of representational technologies and experiment with the recycling of existing material. It offers a forensic glimpse into a person’s life and character, and grants dormant digital material an afterlife."
+    ]
+  },
+  "Everything Must Go": {
+    "text": [
+      "In April 2026, I visited six estate sales to investigate the detritus of lives. I was met with so much vivid personal detail without knowing what to make of it, so I obsessively documented the spaces I found, taking hundreds of photos, scanning some rooms and buying more than a few things.",
+      "I brought back a selection of these objects through Everything Must Go Memory Liquidation, an invented estate sale company that redistributes these disconnected totemic objects in exchange for new ones. It proposes a world in which possessions become functionless, purely symbolic fragments of their former owners, and the need to liquidate them emerges from a drive to scatter these pieces, to become strangely intimate with somebody else’s stuff — that incidental feeling I got walking through their homes.",
+      "I selected key items I photographed, isolating them and running them through a heightfield map process, where luminance is converted to depth. I 3D printed the results, pressing the prints into clay and pouring plaster to create the final objects. These are shaped by the perspectives and limits of my original photos, the weirdness of the conversion logic, and the imperfections of the casting, resembling literally liquified memory.",
+      "Tabling in public, I displayed the casts in lot boxes much like the ones I saw at the sales. I created a detailed record-keeping system with inventory tags and intake forms, and designed the ephemera of the company — a hazmat uniform, a yard sign, a set of rubber stamps."
+    ],
+    "sheet": [
+      "In April 2026, I visited six estate sales to investigate the detritus of lives. I was met with so much vivid personal detail without knowing what to make of it, so I obsessively documented the spaces I found, taking hundreds of photos, scanning some rooms and buying more than a few things.",
+      "I began organizing my findings, grouping photos into thematic folders and naming each photo by the objects pictured within.",
+      "I brought back a selection of these objects through Everything Must Go Memory Liquidation, an invented estate sale company that disassembles and redistributes these disconnected totemic objects in exchange for new ones. It proposes a world in which possessions become functionless, purely symbolic fragments of their former owners, and the need to liquidate them emerges from a drive to scatter these pieces, to become strangely intimate with somebody else’s stuff — that incidental feeling I got walking through their homes.",
+      "I selected key items I photographed, isolating them and running them through a heightfield map process, where luminance is converted to depth. I 3D printed the results, pressing the prints into clay and pouring plaster to create the final objects. These are shaped by the perspectives and limits of my original photos, the weirdness of the conversion logic, and the imperfections of the casting, resembling literally liquified memory.",
+      "Tabling in public, I displayed the casts in lot boxes much like the ones I saw at the sales, or those I’ve seen in archival collections. I created a detailed record-keeping system with inventory tags and intake forms, and designed the ephemera of the company — a hazmat uniform, a yard sign, a set of rubber stamps. Viewers can take a figure from a box in exchange for their own object-memory, AirDropped to me in a photo and described in an intake form, to cast additional pieces and keep the inventory in rotation."
+    ]
+  }
+}

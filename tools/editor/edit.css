@@ -27,6 +27,18 @@
 .ed-projs .ed-cat:hover, .ed-projs .ed-cat.is-now { border-color: #fff; color: #fff; }
 .ed-note { min-height: 20px; color: #999; white-space: pre-line; }
 .ed-note.is-error { color: #ff8a70; }
+.ed-start { flex: 1; min-width: 0; color: #bbb; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-words { margin-top: 10px; }
+.ed-words[hidden] { display: none; }
+.ed-words + .ed-line { margin-top: 10px; }
+.ed-text {
+  display: block; width: 100%; box-sizing: border-box; min-height: 64px; max-height: 45vh; resize: vertical; margin: 0; padding: 8px 10px;
+  background: #2b2b2b; color: #fff; border: 1px solid #777; border-radius: 0; font: inherit; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-user-select: text; user-select: text;
+}
+.ed-text:focus { outline: none; border-color: #fff; }
+.ed-textbar { margin-top: 8px; }
+.ed-hint { flex: 1; min-width: 0; color: #999; }
 .ed-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; align-content: start; }
 .ed-main { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 20px 90px; }
 .ed-item { cursor: grab; min-width: 0; }
@@ -40,6 +52,18 @@
 .ed-pic .ed-x { position: absolute; top: 4px; right: 4px; visibility: hidden; }
 .ed-item:hover .ed-x, .ed-pic .ed-x:focus-visible, .ed-bin .ed-x { visibility: visible; }
 .ed-group > .ed-cap .ed-x { float: right; margin: -4px -4px -4px 0; }
+/* a row's tiles stand side by side, as on the site, as long as they fit */
+.ed-group.is-row { border-style: double; border-width: 3px; }
+.ed-group.is-row > .ed-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.ed-group.is-row .ed-item { flex: 1 1 96px; max-width: 220px; }
+/* a row that is selected as a whole, for its own spacing and padding */
+.ed-group.is-selected { border-color: #fff; outline: 2px solid #fff; outline-offset: 2px; }
+.ed-group.is-row > .ed-cap { cursor: pointer; }
+.ed-group.is-selected > .ed-cap { color: #fff; }
+.ed-pad[hidden], .ed-pad button[hidden], .ed-switch[hidden] { display: none; }
+.ed-frame { flex: none; }
+.ed .ed-switch { float: right; margin: -3px 12px -3px 0; padding: 2px 8px; border: 1px solid #777; color: #fff; font-size: 12px; line-height: 16px; }
+.ed .ed-switch:hover { background: #fff; color: #000; }
 .ed-pad { align-items: center; gap: 12px; }
 .ed-range { flex: 1; min-width: 60px; max-width: 200px; accent-color: #fff; margin: 0; }
 .ed-range:disabled { opacity: .3; }

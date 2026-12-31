@@ -152,6 +152,7 @@
       (p.images || []).forEach(function (m, k) {
         var label = p.title + " — " + (k + 1);
         var onFirst = k === 0 && p.scale ? function () { sizeScale(sec, p); } : null;
+        if (m.type === "row") { media.appendChild(rowElement(m, label, onFirst)); return; }
         if (m.type === "carousel") { media.appendChild(carouselElement(m.items, label, onFirst)); return; }
         var fig = el("figure");
         fig.appendChild(mediaElement(m, label, onFirst));
@@ -241,6 +242,16 @@
     seeWatch.observe(box);
     if (isVideo) playWatch.observe(node); else farWatch.observe(node);
     return box;
+  }
+
+  /* Row: a folder inside a project's folder whose name ends in "(row)". Its pictures
+     stand side by side, equally high, and fill the column together: each is as wide as
+     its shape asks for (.picture-row in style.css). */
+  function rowElement(row, label, onFirstLoad) {
+    var fig = el("figure", "picture-row");
+    var boxes = row.items.map(function (m, k) { return fig.appendChild(mediaElement(m, label + "." + (k + 1), k === 0 ? onFirstLoad : null)); });
+    Picture.row(fig, boxes, row);          // its spacing and padding, set in edit mode
+    return fig;
   }
 
   /* Carousel: a folder inside a project's folder. One picture at a time,
@@ -694,7 +705,7 @@
     ticking = false;
     if (MOBILE.matches || !rows.length || !openHeights.length) return;
     var mt = metrics(), u = mt.u, rowH = mt.rowH, capTop = mt.capTop, capMid = mt.capMid, baseline = mt.baseline;
-    var W = openSpan();
+    var W = openSpan(), full = bracketSpan();
     var n = rows.length;
     var sy = pageY();
     var snap = has("motion-snap"), split = has("index-split");
@@ -772,8 +783,10 @@
       var p = prev[r] || (prev[r] = {});
       var yr = tops[r] - pan;
       var hr = Math.round(h[r] * 10) / 10;
-      // rows far outside the bracket are left alone
-      var off = yr > W + 40 * u || yr + hr < -40 * u;
+      // rows far outside the bracket are left alone. Its full height counts, even while About
+      // covers part of it: a row skipped in there would still be at its old place, on top of
+      // the others, when About closes
+      var off = yr > full + 40 * u || yr + hr < -40 * u;
       if (off && p.off) continue;
       p.off = off;
       var ty = Math.round(yr * 10) / 10;

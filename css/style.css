@@ -406,6 +406,12 @@ body.scale-number .scale {
 }
 body.scale-number .scale__num { display: block; }
 
+/* row: pictures side by side. Widths in proportion to their shapes (--ar) make them all
+   equally high; the space between them is the one between the pictures of a project,
+   unless the row has its own (js/picture.js). */
+.picture-row { display: flex; gap: inherit; box-sizing: border-box; }
+.picture-row > .pic { flex: calc(var(--ar, 1.5) * 100) 1 0; width: auto; min-width: 0; }
+
 /* carousel: pictures stacked in one frame, the current one shown.
    Its letters (A B C …) sit in the number column beside it. */
 .carousel-wrap { position: relative; }

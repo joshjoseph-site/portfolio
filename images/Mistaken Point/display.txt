@@ -5,13 +5,16 @@
 #   cover.jpg = -5         trims all four sides
 #   cover.jpg = not featured           stays off the homepage
 #   cover.jpg = 8 white, not featured  both
+#   spreads (row) = spacing 2, padding 8 x 4 white   a whole row: the space between its
+#                          pictures, then around them (left and right x top and bottom)
 
 Screenshot-2025-12-19-at-12.28.09PM.webp = 4.5 white, not featured
 Screenshot-2025-12-19-at-12.28.17PM.webp = 4.5 white, not featured
 Screenshot-2025-12-19-at-12.28.41PM.webp = 3.5 white, not featured
 Screenshot-2025-12-19-at-12.28.53PM.webp = 7.5 x 3 white
-Screenshot-2025-12-19-at-12.29.32PM.webp = 6 white, not featured
 Screenshot-2025-12-19-at-12.29.53PM.webp = 1.5 white, not featured
 Screenshot-2025-12-19-at-12.30.01PM.webp = 1 white, not featured
-Screenshot-2025-12-19-at-12.30.10PM.webp = 2 white, not featured
 Screenshot-2025-12-19-at-12.30.17PM.webp = 2.5 white, not featured
+pictures (row) = padding 4.5 x 1 white
+pictures (row)/Screenshot-2025-12-19-at-12.29.32PM.webp = 6 white, not featured
+pictures (row)/Screenshot-2025-12-19-at-12.30.10PM.webp = 2 white, not featured

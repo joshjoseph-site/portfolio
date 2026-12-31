@@ -351,7 +351,7 @@
       if (fresh || steady > 2 || now > settleEnd) release();
       else { if (e.cancelable) e.preventDefault(); e.stopPropagation(); return; }
     }
-    if (phone() || e.target.closest(".settings, .mnav")) return;
+    if (phone() || e.target.closest(".settings, .mnav, .ed")) return;
     if (d < 0 && window.scrollY < 1500) ready();
     // the top of the index is a stop: going on to the homepage takes a fresh scroll
     // from there, or a mouse wheel that keeps turning for a while
@@ -420,7 +420,8 @@
   }
 
   // phones: pictures change while the first screen is in view, and snapping is only on
-  // near it, so it can't interfere further down the page
+  // for the homepage and the very start of the projects, so it can't slow a flick
+  // through the first one
   function listenPhone() {
     var inView = false, was = null;
     function sync() {
@@ -441,7 +442,7 @@
       inView = en[en.length - 1].intersectionRatio >= .05;
       sync();
     }, { threshold: [0, .05] }).observe($("#home"));
-    function near() { root.classList.toggle("home-snap", phone() && window.scrollY < window.innerHeight * 2); }
+    function near() { root.classList.toggle("home-snap", phone() && window.scrollY <= $("#work").offsetTop + 2); }
     window.addEventListener("scroll", near, { passive: true });
     window.addEventListener("resize", function () { near(); sync(); });
     near();

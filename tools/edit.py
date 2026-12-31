@@ -5,8 +5,8 @@ Edit mode: the site on your own computer, with drag and drop.
     python3 tools/edit.py
 
 Opens http://localhost:8000 in the browser with an extra "Edit" button. In edit mode you
-drag a project's pictures into order, in and out of carousels, and drag the categories
-into order. Save renames the actual files and folders ("01 name.jpg", "02 name.jpg" ...)
+drag a project's pictures into order, in and out of carousels and rows, and drag the categories
+into order, and rewrite descriptions. Save renames the actual files and folders ("01 name.jpg", "02 name.jpg" ...)
 and rebuilds the site's data and pages. Nothing here is part of the public site: the
 editor only exists while this script runs, and only this computer can reach it.
 
@@ -36,7 +36,7 @@ LOG = Path(__file__).resolve().parent / "rename-log.txt"
 MEDIA_EXT = sheet.IMAGE_EXT | sheet.VIDEO_EXT
 lock = threading.Lock()
 REMOVED = ".removed"  # hidden folder inside the media folder, for pictures deleted in edit mode
-undo_stack = []      # one entry per save: {"moves": [(old, new)], "categories": old data/categories.json or None, "display": [(file, old text, new text)]}
+undo_stack = []      # one entry per save: {"moves": [(old, new)], "categories": old text of data/categories.json or None, "display": [(file, old text, new text)], "descriptions": the same for data/descriptions.json, or None}
 
 
 class Problem(Exception):
@@ -67,7 +67,8 @@ def usable(folder):
 
 
 def plan(title, items, removed=()):
-    """Old path -> new path for one project, in the order given. Removed pictures go to
+    """Old path -> new path for one project, in the order given. A group is {name, items};
+    a name ending in "(row)" makes it a row instead of a carousel, with its spacing and padding in "look". Removed pictures go to
     the hidden folder under their own names."""
     folder = project_folder(title)
     if not folder:
@@ -98,7 +99,24 @@ def plan(title, items, removed=()):
     return folder, moves
 
 
-def display_text(folder, looks, moves):
+def row_text(look):
+    """A row's own settings, as display.txt has them; "" if it has none."""
+    def value(k, most):
+        return max(0.0, min(most, float(look.get(k) or 0)))
+    says, x, y = [], value("padX", 30.0), value("padY", 30.0)
+    if look.get("gap") is not None:
+        says.append(f"spacing {value('gap', 20.0):g}")
+    if x or y:
+        says.append(f"padding {x:g}" if x == y else f"padding {x:g} x {y:g}")
+    if look.get("padColor") in ("white", "black"):
+        if x or y:
+            says[-1] += f" {look['padColor']}"
+        else:
+            says.append(look["padColor"])
+    return ", ".join(says)
+
+
+def display_text(folder, looks, moves, items):
     """What display.txt should say, using the names the pictures have after the save."""
     files = {str(a): b.relative_to(folder).as_posix() for a, b in moves if folder in b.parents}
     keys = [sheet.display_key(r) for r in files.values()]
@@ -117,6 +135,14 @@ def display_text(folder, looks, moves):
         # without the ordering number, so the line survives renumbering, unless two pictures would share it
         name = "/".join(bare(x) for x in rel.split("/")) if keys.count(sheet.display_key(rel)) == 1 else rel
         lines.append((rel, f"{name} = {', '.join(says)}"))
+    # rows: named by their folder, with its number only if two groups share the name
+    groups = [(files[str(ROOT / i["items"][0])].split("/")[0], i.get("look")) for i in items if isinstance(i, dict) and i.get("items")]
+    keys, rows = [sheet.display_key(g) for g, _ in groups], False
+    for g, look in groups:
+        says = row_text(look) if isinstance(look, dict) and sheet.group_kind(g) == "row" else ""
+        if says:
+            rows = True
+            lines.append((g, f"{bare(g) if keys.count(sheet.display_key(g)) == 1 else g} = {says}"))
     if not lines:
         return None
     return ("# How single pictures are shown. Written by edit mode; can also be edited by hand\n"
@@ -125,7 +151,9 @@ def display_text(folder, looks, moves):
             "#   cover.jpg = 8 x 2 white   8 left and right, 2 top and bottom\n"
             "#   cover.jpg = -5         trims all four sides\n"
             "#   cover.jpg = not featured           stays off the homepage\n"
-            "#   cover.jpg = 8 white, not featured  both\n\n"
+            "#   cover.jpg = 8 white, not featured  both\n"
+            + ("#   spreads (row) = spacing 2, padding 8 x 4 white   a whole row: the space between its\n"
+               "#                          pictures, then around them (left and right x top and bottom)\n" if rows else "") + "\n"
             + "\n".join(t for _, t in sorted(lines)) + "\n")
 
 
@@ -139,6 +167,90 @@ def write_display(changes):
             f.unlink(missing_ok=True)
         else:
             f.write_text(text, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- descriptions
+# In the box: a blank line between paragraphs, *stars* around italics, \\* for a real star.
+# In the data: a list of paragraphs with <em>...</em> around italics.
+
+ITALIC = r"\*(?=[^\s*])((?:\\[\\*]|[^*\\]|\\(?![\\*]))+?)(?<!\s)\*"
+
+
+def stored(line):
+    """One paragraph from the box, as it is kept in the data."""
+    # <em> typed by hand counts as italics too; a stray half of a pair is dropped
+    line = re.sub(r"<em>([^*]+?)</em>", r"*\1*", line)
+    while re.search(r"</?em>", line):
+        line = re.sub(r"</?em>", "", line)
+
+    def real(t):
+        return re.sub(r"\\([\\*])", r"\1", t)
+    parts, at = [], 0
+    for m in re.finditer(r"\\[\\*]|" + ITALIC, line):
+        if m[1] is not None:
+            parts += [real(line[at:m.start()]), f"<em>{real(m[1])}</em>"]
+            at = m.end()
+    return "".join(parts + [real(line[at:])])
+
+
+def typed(text):
+    """The other way round: a stored paragraph as it is shown in the box."""
+    pieces = re.split(r"<em>(.*?)</em>", text, flags=re.S)
+
+    def show(escape):
+        return "".join(f"*{escape(t)}*" if i % 2 else escape(t) for i, t in enumerate(pieces))
+    simple = show(lambda t: t)
+    return simple if stored(simple) == text else show(lambda t: re.sub(r"([\\*])", r"\\\1", t))
+
+
+def box_text(paras):
+    return "\n\n".join(typed(t) for t in paras)
+
+
+def sheet_text(p):
+    return p.get("sheetDescription", p.get("description") or [])
+
+
+def plan_descriptions(changes, projects):
+    """(file, its text now, its text after the save), or None if nothing changes."""
+    if not isinstance(changes, list):
+        raise Problem("The descriptions couldn't be read. Nothing was changed.")
+    edits = sheet.load_descriptions()
+    old = json.dumps(edits)
+    for c in changes:
+        slug, text = (c.get("slug"), c.get("text")) if isinstance(c, dict) else (None, None)
+        if not isinstance(slug, str) or slug not in projects:
+            raise Problem("A description belongs to a project that isn't in the site's data any more. Reload and try again.")
+        p = projects[slug]
+        if not isinstance(text, str) or len(text) > 100_000:
+            raise Problem(f'The description of "{p["title"]}" is too long or isn\'t text. Nothing was changed.')
+        text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f\ud800-\udfff]", "", text.replace("\r\n", "\n").replace("\r", "\n"))
+        # paragraphs nobody touched stay exactly as they were
+        same = {typed(t).strip(): t for t in [*sheet_text(p), *(p.get("description") or [])]}
+        paras = [same[t] if t in same else stored(t) for t in sheet.paragraphs(text)]
+        paras = [t for t in paras if t.strip()]
+        key = sheet.description_key(edits, p["title"])
+        if paras == sheet_text(p):
+            edits.pop(key, None)
+        else:
+            edits[key or p["title"]] = {"text": paras, "sheet": sheet_text(p)}
+    if json.dumps(edits) == old:
+        return None
+    new = json.dumps(edits, ensure_ascii=False, indent=2) + "\n" if edits else None
+    return sheet.DESCRIPTIONS, sheet.DESCRIPTIONS.read_text(encoding="utf-8") if sheet.DESCRIPTIONS.is_file() else None, new
+
+
+def write_whole(f, text):
+    """Replaces a file in one step, so it is never half written. None removes it."""
+    if text is None:
+        f.unlink(missing_ok=True)
+        return
+    part = f.with_name(f".{f.name}.part")
+    try:
+        part.write_text(text, encoding="utf-8")
+        os.replace(part, f)
+    finally:
+        part.unlink(missing_ok=True)
 
 
 def move_all(moves, tops):
@@ -218,11 +330,12 @@ def save(data):
         removed += len(gone)
         if "looks" in change:
             f = folder / sheet.DISPLAY
-            old, new = text_of(f), display_text(folder, change["looks"], m)
+            old, new = text_of(f), display_text(folder, change["looks"], m, change["items"])
             if old != new:
                 display.append((f, old, new))
         moves += [(a, b) for a, b in m if a != b]
         tops.append(folder)
+    described = plan_descriptions(data.get("descriptions") or [], projects)
     old_cats, cats = sheet.load_categories(), sheet.load_categories()
     if data.get("categories") is not None:
         order = [str(c) for c in data["categories"]]
@@ -231,12 +344,20 @@ def save(data):
     cats["projects"] = {**cats["projects"], **{str(c): [str(t) for t in titles] for c, titles in (data.get("projectOrder") or {}).items()}}
     if cats == old_cats:
         old_cats = None
-    move_all(moves, tops)
+    cats_text = text_of(sheet.CATEGORIES)
+    if described:
+        write_whole(described[0], described[2])
+    try:
+        move_all(moves, tops)
+    except BaseException:
+        if described:
+            write_whole(described[0], described[1])
+        raise
     write_display([(f, new) for f, _, new in display])
     if old_cats is not None:
         sheet.save_categories(cats)
-    if moves or display or old_cats is not None:
-        undo_stack.append({"moves": moves, "tops": tops, "categories": old_cats, "display": display})
+    if moves or display or described or old_cats is not None:
+        undo_stack.append({"moves": moves, "tops": tops, "categories": old_cats and cats_text, "display": display, "descriptions": described})
         write_log(moves, "saved")
         rebuild()
     return {"renamed": len(moves) - removed, "removed": removed}
@@ -251,10 +372,15 @@ def undo():
         raise Problem("Some of those files have been moved or renamed since, so this can't be undone.")
     if any(text_of(f) != new for f, _, new in last["display"]):
         raise Problem("A display.txt file has been changed since, so this can't be undone.")
+    described = last["descriptions"]
+    if described and text_of(described[0]) != described[2]:
+        raise Problem("data/descriptions.json has been changed since, so this can't be undone.")
     move_all(back, last["tops"])
+    if described:
+        write_whole(described[0], described[1])
     write_display([(f, old) for f, old, _ in last["display"]])
     if last["categories"] is not None:
-        sheet.save_categories(last["categories"])
+        sheet.CATEGORIES.write_text(last["categories"], encoding="utf-8")
     undo_stack.pop()
     write_log(back, "undone")
     rebuild()
@@ -283,7 +409,16 @@ def save_settings(data):
 
 def state():
     projects = json.loads(sheet.OUT.read_text(encoding="utf-8"))["projects"]
-    return {"undo": bool(undo_stack), "media": sheet.MEDIA_DIR,
+    try:
+        edits = sheet.load_descriptions()
+    except SystemExit:
+        edits = {}                       # saving explains what is wrong with the file
+    descriptions = {}
+    for p in projects:
+        key = sheet.description_key(edits, p["title"])
+        descriptions[p["slug"]] = {"text": box_text(p.get("description") or []), "sheet": box_text(sheet_text(p)), "edited": "sheetDescription" in p,
+                                   "sheetIsNewer": bool(key and "sheetDescription" in p and edits[key]["sheet"] != p["sheetDescription"])}
+    return {"undo": bool(undo_stack), "media": sheet.MEDIA_DIR, "rowLooks": True, "descriptions": descriptions,
             "folders": {p["slug"]: (f.relative_to(ROOT).as_posix() if (f := project_folder(p["title"])) else None) for p in projects}}
 
 

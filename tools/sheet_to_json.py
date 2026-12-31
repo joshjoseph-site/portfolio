@@ -11,7 +11,8 @@ Media: put one folder per project inside images/, named like the project's Title
 Every image (.jpg .png .gif .webp .avif) and video (.mp4 .webm .mov .m4v) in a
 project's folder is shown, in filename order (01, 02 … 10 sort as numbers).
 A folder inside a project's folder becomes a carousel of the files it holds,
-placed in that same order.
+placed in that same order. If the folder's name ends in "(row)", as in
+"03 spreads (row)", its files are shown side by side in one row instead.
 A different folder can be given with --media "Folder Name".
 
 From Google Sheets: File > Download > Microsoft Excel (.xlsx), or
@@ -25,7 +26,8 @@ Columns read (header names, case-insensitive, any order):
     Meta         format, size and so on; each line break starts a new line
     Date         "October 2024", a date, a year, or a range such as "2018-2022"
     Advisors     kept in the JSON, not shown on the site
-    Description  blank lines / line breaks become paragraphs
+    Description  blank lines / line breaks become paragraphs; a description rewritten in
+                 edit mode (data/descriptions.json) is used instead
     Media        only used when a project has no media folder: filenames inside images/,
                  separated by commas or line breaks
     Link
@@ -64,6 +66,9 @@ CATEGORY_DEFAULTS = {
     "rename": {"Publication": "Print"},   # sheet value -> name shown on the site
     "projects": {},                       # category -> titles in the order chosen in edit mode
 }
+# Descriptions rewritten in edit mode, by project title. They replace the sheet's text on
+# every run: {title: {"text": [paragraphs], "sheet": [the sheet's paragraphs they replaced]}}
+DESCRIPTIONS = ROOT / "data" / "descriptions.json"
 NO_CATEGORY = "Other"   # rows without a category; comes last unless listed in "order"
 
 # Where the site lives, for project addresses (joshjoseph.xyz/matrix), the sitemap
@@ -190,6 +195,7 @@ def media_entry(src):
 #      cover.jpg = 8 x 2 white  (8% left and right, 2% top and bottom)
 #      spreads/a.jpg = -5       (5% trimmed off every side)
 #      back.jpg = not featured  (left out of the homepage; with padding: = 8 white, not featured)
+#      spreads (row) = spacing 2, padding 8 x 4 white   (a whole row: between its pictures, and around it)
 
 DISPLAY = "display.txt"
 _display = {}
@@ -205,6 +211,27 @@ def display_key(rel, strip=True):
     return "/".join(bare(p) if strip else p for p in parts).casefold()
 
 
+def row_look(text):
+    """What display.txt says about a row; words it doesn't know are passed over."""
+    look, n = {}, r"(\d+(?:\.\d+)?)\s*%?"
+
+    def value(v, most):
+        v = min(most, float(v))
+        return int(v) if v == int(v) else v
+    m = re.search(rf"\bspacing\s*{n}", text, re.I)
+    if m:
+        look["gap"] = value(m[1], 20.0)
+    m = re.search(rf"\bpadding\s*{n}(?:\s*[x×]\s*{n})?", text, re.I)
+    if m:
+        for key, v in (("padX", m[1]), ("padY", m[2] or m[1])):
+            if float(v):
+                look[key] = value(v, 30.0)
+    m = re.search(r"\b(white|black)\b", text, re.I)
+    if m:
+        look["padColor"] = m[1].lower()
+    return look
+
+
 def read_display(folder):
     """{picture: {"padX": percent, "padY": percent, "padColor": ...}}; names work with or without their number."""
     looks, f = {}, folder / DISPLAY
@@ -213,6 +240,10 @@ def read_display(folder):
     for n, line in enumerate(f.read_text(encoding="utf-8-sig", errors="replace").splitlines(), 1):
         line = line.strip()
         if not line or line.startswith("#"):
+            continue
+        row = re.fullmatch(r"(.*\(row\))\s*=\s*(.*)", line, re.I)
+        if row:
+            looks[display_key(row[1], False)] = row_look(row[2])
             continue
         num = r"([+-]?\d+(?:\.\d+)?)\s*%?"
         m = re.fullmatch(rf"(.+?)\s*=\s*(?:{num}(?:\s*[x×]\s*{num})?\s*(white|black)?)?\s*,?\s*(not featured)?", line, re.I)
@@ -246,12 +277,25 @@ def display_of(path):
     return looks.get(display_key(inside, False)) or looks.get(display_key(inside)) or {}
 
 
+GROUPS = ("carousel", "row")
+
+
+def group_kind(folder_name):
+    """What a folder inside a project's folder becomes."""
+    return "row" if re.search(r"\(row\)\s*$", folder_name, re.I) else "carousel"
+
+
 def item_entry(x):
     if isinstance(x, str):
         return media_entry(x)
-    if "carousel" in x or x.get("type") == "carousel":
-        items = x.get("carousel") or [m["src"] for m in x["items"]]
-        return {"type": "carousel", "items": [media_entry(m) for m in items]}
+    for kind in GROUPS:
+        if kind in x or x.get("type") == kind:
+            items = x.get(kind) or [m["src"] for m in x["items"]]
+            entry = {"type": kind, "items": [media_entry(m) for m in items]}
+            inside = Path(items[0]).parts      # images / project / row / picture
+            if kind == "row" and len(inside) > 3:
+                entry.update(display_of(ROOT.joinpath(*inside[:3])))
+            return entry
     return media_entry(x["src"])
 
 
@@ -316,7 +360,7 @@ def attach_media(projects, media_name, all_titles=None):
                 return False
 
             # Files directly in the project folder are shown one after another.
-            # A folder inside it becomes a carousel of everything it holds.
+            # A folder inside it becomes a carousel, or a row, of everything it holds.
             for f in sorted(folder.iterdir(), key=lambda f: natural_key(f.name)):
                 if f.name.startswith("."):
                     continue
@@ -328,7 +372,7 @@ def attach_media(projects, media_name, all_titles=None):
                              if g.is_file() and not any(part.startswith(".") for part in g.relative_to(f).parts)]
                     inner = [g.relative_to(ROOT).as_posix() for g in inner if usable(g)]
                     if len(inner) > 1:
-                        files.append({"carousel": inner})
+                        files.append({group_kind(f.name): inner})
                     elif inner:
                         files.append(inner[0])
         if files:
@@ -389,6 +433,54 @@ def save_categories(cats):
     CATEGORIES.write_text(json.dumps(cats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def load_descriptions():
+    """The descriptions written in edit mode; stops with an explanation if the file is damaged."""
+    if not DESCRIPTIONS.is_file():
+        return {}
+    try:
+        data = json.loads(DESCRIPTIONS.read_text(encoding="utf-8"))
+    except ValueError as e:
+        sys.exit(f"data/descriptions.json can't be read ({e}). Fix or remove it and run this again. Nothing was changed.")
+
+    def texts(v):
+        return isinstance(v, list) and all(isinstance(t, str) for t in v)
+    if not isinstance(data, dict):
+        sys.exit("data/descriptions.json should hold one entry per project title. Nothing was changed.")
+    for title, d in data.items():
+        if not (isinstance(d, dict) and texts(d.get("text")) and texts(d.get("sheet"))):
+            sys.exit(f'data/descriptions.json: the entry for "{title}" needs "text" and "sheet", each a list of paragraphs. Nothing was changed.')
+    return data
+
+
+def description_key(edits, title):
+    """The entry for a project, matched like the folder names."""
+    if title in edits:
+        return title
+    key = norm_title(title)
+    return next((t for t in edits if key and norm_title(t) == key), None)
+
+
+def apply_descriptions(projects, edits, from_sheet=False):
+    """Puts the edited descriptions in place. The sheet's own text stays beside them, as
+    "sheetDescription", so that an edit can be taken back."""
+    used = set()
+    for p in projects:
+        if "sheetDescription" in p:
+            p["description"] = p.pop("sheetDescription")
+        key = description_key(edits, p["title"])
+        if key is None:
+            continue
+        used.add(key)
+        own = p.get("description") or []
+        if from_sheet and edits[key]["sheet"] != own:
+            print(f'  the sheet has a new description for "{p["title"]}"; the one written in edit mode was kept ("Use sheet text" there switches to the new one)')
+        p["description"] = paragraphs("\n".join(edits[key]["text"]))
+        p["sheetDescription"] = own
+    for title in edits:
+        if title not in used:
+            print(f'  data/descriptions.json has a description for "{title}", which isn\'t a published project (not used)')
+
+
 def arrange(projects):
     """Sort by category (data/categories.json), newest first within each, and number them.
     A number in the sheet's Order column goes before all of that."""
@@ -441,7 +533,8 @@ def main():
         if not OUT.is_file():
             sys.exit(__doc__)
         data = json.loads(OUT.read_text(encoding="utf-8"))
-        projects = data["projects"]
+        projects, edits = data["projects"], load_descriptions()
+        apply_descriptions(projects, edits)
         for p in projects:
             if not p.get("placeholderImages") and "mediaColumn" not in p:
                 p["mediaColumn"] = [m["src"] for m in p["images"] if "src" in m and m["src"].startswith("images/")]
@@ -501,6 +594,7 @@ def main():
     if not projects:
         sys.exit("No rows are marked TRUE in the Featured column. Nothing was changed.")
 
+    apply_descriptions(projects, load_descriptions(), from_sheet=True)
     renames = load_categories()["rename"]
     for p in projects:
         p["category"] = renames.get(p["category"], p["category"])
@@ -571,7 +665,7 @@ def stills(p):
     """The project's own still pictures, in order."""
     if p.get("placeholderImages"):
         return []
-    flat = [m for x in p["images"] for m in (x["items"] if x.get("type") == "carousel" else [x])]
+    flat = [m for x in p["images"] for m in (x["items"] if x.get("type") in GROUPS else [x])]
     return [m for m in flat if m["type"] == "image"]
 
 

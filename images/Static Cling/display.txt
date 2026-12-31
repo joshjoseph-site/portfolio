@@ -7,3 +7,8 @@
 #   cover.jpg = 8 white, not featured  both
 
 carousel/static3.webp = 16.5 x 0 black
+carousel/LanyardVIP.webp = not featured
+carousel/Screenshot-2025-12-19-at-1.01.52PM.webp = not featured
+carousel/Postcard.webp = not featured
+carousel/wristbands.webp = not featured
+carousel/BackDrop.webp = not featured
