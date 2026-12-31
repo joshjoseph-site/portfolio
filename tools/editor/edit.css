@@ -4,6 +4,7 @@
   padding: 6px 14px; background: #fff; color: #000; border: 1px solid #000;
   font-size: 14px; line-height: 20px;
 }
+body.at-home .ed-toggle { bottom: calc(var(--foot-pad) + 44px); }   /* above the project's title */
 @media (max-width: 820px) { .ed-toggle, .ed { display: none !important; } }
 .ed {
   position: fixed; top: 0; right: 0; bottom: 0; left: var(--left); z-index: 80;

@@ -1503,6 +1503,13 @@
               if (aboutNext && at > .985) { aboutNext = false; setAbout(true); }
               updateNav();
             },
+            address: function (p) { return ROOT_PATH + p.slug; },
+            // the title on the homepage: to that project
+            open: function (p) {
+              var i = projects.indexOf(p);
+              if (MOBILE.matches) jumpTo(i); else Home.toProject(function () { jumpTo(i); });
+            },
+            covered: function () { return about.open || !$("#mnav").hidden; },
             done: function () { homeAt = 1; updateNav(); cacheGeometry(); render(); updateAddress(); },
             // nothing left to scroll upwards, on the page or in the index
             atTop: function () { return window.scrollY < 1 && !jump && !about.open; }

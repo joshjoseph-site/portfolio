@@ -6,6 +6,8 @@
    so it never rests in between. Scrolling up at the top of the index goes back.
    On phones it is simply the first screen of the page, above the projects; the browser
    snaps between the two (scroll-snap in style.css), and this script only runs the pictures.
+   A click or tap on the right half goes to the next picture, on the left half to the one
+   before, as in the carousels; the title at the bottom right opens the picture's project.
    main.js starts it and supplies `hooks`. */
 (function () {
   "use strict";
@@ -43,6 +45,8 @@
 
   // ------------------------------------------------------------ pictures
 
+  var owners = new Map();  // picture -> its project
+
   function collect(projects) {
     var own = projects.filter(function (p) { return !p.placeholderImages; });
     var seen = {}, out = [], off = [];
@@ -51,6 +55,7 @@
         (m.items || [m]).forEach(function (x) {
           if (seen[x.src]) return;
           seen[x.src] = true;
+          owners.set(x, p);
           (x.featured === false ? off : out).push(x);   // unticked in edit mode
         });
       });
@@ -69,6 +74,27 @@
       if (current && bag.length > 1 && bag[bag.length - 1] === current.from) bag.unshift(bag.pop());
     }
     return bag.pop();
+  }
+
+  // The pictures in the order they were shown, `spot` being the one on screen: going back
+  // and forth moves along it, and new ones are drawn at either end.
+  var trail = [], spot = -1, KEEP = 100;
+  function ahead() {       // the one that comes next
+    if (!trail[spot + 1]) trail.push(draw());
+    return trail[spot + 1];
+  }
+
+  // One picture is loaded in advance, or because it was asked for with a click.
+  var coming = null;       // { item, pic: promise }
+  function fetchPic(item) {
+    if (coming && coming.item === item) return coming;
+    letGoOf(coming);
+    return coming = { item: item, pic: prepare(5, item) };
+  }
+  function letGoOf(c) {
+    if (!c) return;
+    if (c === coming) coming = null;
+    c.pic.then(function (pic) { if (pic !== current && pic.box.media.tagName === "VIDEO") drop(pic.box.media); }, function () {});
   }
 
   // loads a video up to its first frame
@@ -100,8 +126,8 @@
   }
 
   // loads and decodes a picture before it is needed, so the change is a clean cut
-  function prepare(tries) {
-    var from = draw(), src = from.src, img = new Image();
+  function prepare(tries, item) {
+    var from = item || draw(), src = from.src, img = new Image();
     if (from.type === "video") {
       return film(src.split("/").map(encodeURIComponent).join("/")).then(function (v) {
         return { from: from, box: Picture.box(v, from).fit(v.videoWidth / v.videoHeight || 1.5) };
@@ -126,6 +152,12 @@
     holder.textContent = "";
     pic.box.classList.add("is-ready");
     holder.appendChild(pic.box);
+    if (coming && coming.item === trail[spot]) coming = null;
+    trail[spot] = pic.from;
+    if (spot > KEEP) { trail.splice(0, spot - KEEP); spot = KEEP; }
+    var p = owners.get(pic.from);
+    title.textContent = p.title;
+    title.href = hooks.address(p);
     if (active) place(t);
     playing();
   }
@@ -136,19 +168,63 @@
   function next() {
     clearTimeout(timer);
     var mine = ++token, start = performance.now();
-    prepare(5).then(function (pic) {
-      function stale() {
-        if (mine === token && resting()) return false;
-        if (pic.box.media.tagName === "VIDEO") drop(pic.box.media);
-        return true;
-      }
+    // a click may have been on its way somewhere when the homepage was left
+    if (current && trail[spot] !== current.from) spot = Math.max(0, trail.lastIndexOf(current.from));
+    fetchPic(ahead()).pic.then(function (pic) {
+      function stale() { return mine !== token || !resting(); }
       if (stale()) return;
       timer = setTimeout(function () {
         if (stale()) return;
+        spot++;
         show(pic);
         next();
       }, Math.max(0, AUTOPLAY - (performance.now() - start)));
     }, function () {});
+  }
+
+  // to the next picture (1) or the one before (-1). Every click counts, also while a
+  // picture is still loading; the one on screen stays until the new one can be drawn.
+  function step(dir) {
+    if (!resting() || !current) return;
+    clearTimeout(timer);
+    var mine = ++token;
+    if (dir > 0) { ahead(); spot++; }
+    else if (spot > 0) spot--;
+    else trail.unshift(draw());             // before the first: one not seen yet
+    if (trail[spot] === current.from) { next(); return; }
+    fetchPic(trail[spot]).pic.then(function (pic) {
+      if (mine !== token || !resting()) return;
+      show(pic);
+      next();
+    }, function () { if (mine === token) next(); });
+  }
+
+  var title = document.createElement("a");  // the project of the picture on screen
+  function buildTitle() {
+    var holder = document.createElement("div");
+    holder.className = "nav home__title";
+    holder.id = "homeTitle";
+    holder.appendChild(title);
+    $("#home").appendChild(holder);
+    title.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // the browser opens it itself
+      e.preventDefault();
+      if (current && resting()) hooks.open(owners.get(current.from));
+    });
+  }
+
+  buildTitle();                             // the layout moves it, so it is there from the start
+
+  function listenClicks() {
+    var home = $("#home"), down = null;
+    function left(e) { return e.clientX < window.innerWidth / 2; }
+    home.addEventListener("pointerdown", function (e) { down = [e.clientX, e.clientY]; });
+    home.addEventListener("click", function (e) {
+      if (e.target.closest("a, button") || hooks.covered()) return;
+      if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 10) return;   // a drag
+      step(left(e) ? -1 : 1);
+    });
+    home.addEventListener("mousemove", function (e) { home.classList.toggle("is-left", left(e)); });
   }
 
   // ------------------------------------------------------------ the move
@@ -157,15 +233,18 @@
   function measure() {
     var s = u(), W = window.innerWidth, H = window.innerHeight;
     var imgW = cssPx("--img-w"), left = cssPx("--left"), padL = cssPx("--img-left"), padT = cssPx("--img-pad");
+    // the blank strip above the first picture; further down the page, pictures reach the window's top edge
+    var top = Math.max(0, padT - window.scrollY);
     geo = {
-      s: s, W: W, H: H, left: left, padT: padT,
+      s: s, W: W, H: H, left: left, padT: padT, top: top,
+      travel: H + 20 * s - top,            // how far the projects move, to be fully out of sight
       imgW: imgW,
       foot: cssPx("--footer-h"),
       // homepage size relative to the image column; 1 = pictures move without scaling (setting)
       zoom: body.classList.contains("home-moveonly") ? 1 : BOX_W * s / imgW,
       colX: left + padL + imgW / 2         // centre of the image column
     };
-    $("#work").style.transformOrigin = (padL + imgW / 2) + "px " + (window.scrollY + padT) + "px";   // whatever is at the top of the window
+    $("#work").style.transformOrigin = (padL + imgW / 2) + "px " + (window.scrollY + top) + "px";   // whatever is at the top of the window
   }
 
   // at: 0 = homepage, 1 = index view. Everything on screen follows this one number.
@@ -187,18 +266,19 @@
         w = Math.min(boxW, boxH * ar); h = w / ar;
         rest = BOX_TOP * g.s + (boxH + h) / 2;
       }
-      var k = zoom / g.zoom, bottom = mix(rest, g.padT - GAP_END * g.s, at);
+      var k = zoom / g.zoom, bottom = mix(rest, g.top - GAP_END * g.s, at);
       var st = $("#homePicture").style;
       st.width = w + "px"; st.height = h + "px";
       st.transform = "translate3d(" + (x - w * k / 2) + "px," + (bottom - h * k) + "px,0) scale(" + k + ")";
     }
-    $("#work").style.transform = "translate3d(" + (x - g.colX) + "px," + mix(g.H + 20 * g.s - g.padT, 0, at) + "px,0) scale(" + zoom + ")";
+    $("#work").style.transform = "translate3d(" + (x - g.colX) + "px," + mix(g.travel, 0, at) + "px,0) scale(" + zoom + ")";
     // the white column: the index slides in; the footer is uncovered in place, so the
     // name stays still and turns from white to black exactly at the column's edge
     $(".index").style.transform = "translate3d(" + -g.left * (1 - at) + "px,0,0)";
     $(".footer").style.clipPath = "inset(-100vh " + g.left * (1 - at) + "px 0 0)";
   }
 
+  var landing = false;     // on the way to one project, not to the top of the index
   var parts = ["#work", ".index", ".footer"];
   function setInert(on) { parts.forEach(function (q) { $(q).inert = on; }); }
   function phone() { return window.innerWidth <= 820; }
@@ -221,7 +301,8 @@
       setInert(true);
       playing();
     }
-    body.classList.remove("home-rest");
+    body.classList.remove("home-rest");     // also fades the title out
+    if (document.activeElement === title) title.blur();
     // leaving from further down: hide the projects above, where the picture comes in
     if (window.scrollY > 0) $("#work").style.clipPath = "inset(" + window.scrollY + "px -100vw 0 -100vw)";
     measure();
@@ -233,7 +314,7 @@
 
   // one scroll event's worth of movement: the picture column follows it one to one
   function push(px) {
-    var d = px / (geo.H + 20 * geo.s - geo.padT);
+    var d = px / geo.travel;
     if (mode === "magnet") goal = t;
     mode = "scroll";
     dir = d > 0 ? 1 : -1;
@@ -285,6 +366,7 @@
   function arriveHome() {
     moving = false; mode = "";
     used = true;
+    landing = false;
     body.classList.add("home-rest");        // redraws the picture sharp at full size
     $("#work").style.clipPath = "";
     window.scrollTo(0, 0);                  // out of sight by now, wherever it was
@@ -299,7 +381,9 @@
     body.classList.remove("at-home", "home-rest");
     $("#work").style.clipPath = $("#work").style.transform = $("#work").style.transformOrigin = $(".index").style.transform = $(".footer").style.clipPath = "";
     setInert(false);
-    if (from === 0) window.scrollTo(0, 0);  // else: turned back before reaching the homepage
+    if (from === 0 && !landing) window.scrollTo(0, 0);  // else: turned back before reaching the homepage
+    landing = false;
+    letGoOf(coming);
     settling = true;                        // see onWheel
     settleEnd = performance.now() + 2500;
     waitQuiet();
@@ -411,10 +495,11 @@
   function ready() {
     if (fetching || !used || !pics.length) return;
     fetching = true;
-    prepare(5).then(function (pic) {
+    fetchPic(ahead()).pic.then(function (pic) {
       fetching = false;
       if (active && current) return;        // already under way with the last one
       used = false;
+      spot++;
       show(pic);
     }, function () { fetching = false; });
   }
@@ -432,17 +517,21 @@
       playing();
       token++;
       clearTimeout(timer);
+      if (!now) letGoOf(coming);
       if (!now || !pics.length) return;
       var st = $("#homePicture").style;
       st.width = st.height = st.transform = "";   // left over from the desktop layout
       if (current) { next(); return; }
-      prepare(5).then(function (pic) { if (!current) show(pic); if (phoneVisible) next(); }, function () {});
+      fetchPic(ahead()).pic.then(function (pic) { if (!current) { spot++; show(pic); } if (phoneVisible) next(); }, function () {});
     }
     new IntersectionObserver(function (en) {
       inView = en[en.length - 1].intersectionRatio >= .05;
       sync();
     }, { threshold: [0, .05] }).observe($("#home"));
-    function near() { root.classList.toggle("home-snap", phone() && window.scrollY <= $("#work").offsetTop + 2); }
+    function near() {
+      $("#homeTitle").classList.toggle("is-away", phone() && window.scrollY > 4);   // fades the title
+      root.classList.toggle("home-snap", phone() && window.scrollY <= $("#work").offsetTop + 2);
+    }
     window.addEventListener("scroll", near, { passive: true });
     window.addEventListener("resize", function () { near(); sync(); });
     near();
@@ -455,6 +544,11 @@
     if (window.scrollY > window.innerHeight * 1.5) window.scrollTo(0, window.innerHeight);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  function toProject(scroll) {              // desktop: the same move, arriving at a project
+    scroll();                               // out of sight, the page is already there
+    landing = true;
+    go(1);
+  }
   function toIndex() {
     if (phone()) window.scrollTo({ top: $("#work").getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
     else go(1);
@@ -464,9 +558,11 @@
     isActive: function () { return active; },
     toHome: toHome,
     toIndex: toIndex,
+    toProject: toProject,
     start: function (projects, h) {
       hooks = h;
       pics = collect(projects);
+      listenClicks();
       if (active && phone()) { arriveIndex(); }
       listen();
       listenPhone();
@@ -476,8 +572,9 @@
       place(0);
       body.classList.add("home-rest");
       if (!pics.length) return;
-      prepare(5).then(function (pic) {
+      fetchPic(ahead()).pic.then(function (pic) {
         if (!active || current) return;
+        spot++;
         show(pic);
         if (!moving) next();
       }, function () {});
